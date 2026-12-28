@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dondurmacı Usta · Müşteri ol</title>
+<meta name="claude:search" content="Dondurmacı Usta oyunu için hayran müşteri formu. Ziyaretçi adını yazar; ten, kaş, sakal, saç, şapka, gözlük, kıyafet, küpe, kolye ve en sevdiği dondurmayı seçer, karakterini canlı önizlemede görür ve oyun ekibine göndermek için kısa bir kod kopyalar. Sıcak krem ve kırmızı tonlu, dondurma dükkânı görünümlü bir karakter oluşturucu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4e8,#1f1814);--paper:light-dark(#fffaf2,#2b221c);--ink:light-dark(#3a2a22,#f6ece0);--muted:light-dark(#8c7a6b,#c4b3a2);--line:light-dark(#eadbc5,#4a3b31);--red:#d6453d;--red2:#b83a33;--gold:#f2b544;--sel:light-dark(#3a2a22,#f6ece0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+h1,h2{font-weight:900;margin:0;line-height:1.08}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--red);color:#fff}
+.top img{width:42px;height:42px;border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.top b{display:block;font-weight:900;font-size:18px;line-height:1.1}
+.top span{font-size:14px;opacity:.92}
+.awn{height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff7ec 28px 56px);border-bottom:3px solid var(--red2)}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 16px 110px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;padding-bottom:40px}.stage{position:sticky;top:16px}}
+</style>
+<header class="top"><img id="ico" alt=""><div><b>Dondurmacı Usta</b><span id="tSub">Dükkâna müşteri ol</span></div></header>
+<div class="awn"></div>
+<main class="wrap">
+
+<style>
+.stage{background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:14px 14px 14px;text-align:center}
+.stage h1{font-size:clamp(24px,5.6vw,34px)}
+.stage p{margin:6px auto 0;color:var(--muted);max-width:32em;font-size:15px}
+.scene{position:relative;margin:10px auto 0;width:min(300px,56vw);aspect-ratio:200/236}
+.scene .me svg{width:100%;height:100%;display:block}
+.scene .me{position:absolute;inset:0}
+.bub{position:absolute;right:-14%;top:2%;width:30%;background:#fff;border:2px solid var(--line);border-radius:16px;padding:2px 2px 0;box-shadow:0 3px 0 rgba(58,42,34,.12)}
+.bub svg{width:100%;height:auto;display:block}
+.counter{height:14px;margin:-4px -14px 0;background:linear-gradient(#c98a5a,#a86a3e)}
+.namebox{display:flex;gap:10px;align-items:center;margin-top:12px}
+.namebox input{flex:1}
+.dice{flex:none;width:52px;height:52px;border-radius:16px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.dice svg{width:28px;height:28px}
+.hint{margin:8px 0 0;color:var(--muted);font-size:13.5px;text-align:left}
+input[type=text]{width:100%;font:800 18px Nunito,system-ui,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:52px}
+input[type=text]:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+</style>
+<section class="stage" aria-label="Önizleme">
+  <h1 id="tTitle">Kendini çiz, dükkâna gel</h1>
+  <p id="tLead">Seçtiklerimiz oyunda müşteri olarak dükkâna gelir. Karakterini tasarla, en sevdiğin dondurmayı seç.</p>
+  <div class="scene"><div class="me" id="me"></div><div class="bub" id="bub"></div></div>
+  <div class="counter"></div>
+  <div class="namebox"><input type="text" id="name" maxlength="16" placeholder="Adın" aria-label="Adın" autocomplete="off">
+    <button class="dice" id="dice" type="button" aria-label="Rastgele"><svg viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" rx="6" fill="#d6453d"/><g fill="#fff"><circle cx="9" cy="9" r="2.2"/><circle cx="19" cy="9" r="2.2"/><circle cx="14" cy="14" r="2.2"/><circle cx="9" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></g></svg></button></div>
+  <div class="gsel" id="gsel" role="group" aria-labelledby="gl"><span id="gl">Cinsiyet</span><button type="button" data-g="k" id="gk">Kadın</button><button type="button" data-g="e" id="ge">Erkek</button></div>
+  <p class="hint" id="tNameHint">Takma ad da olur. Soyadı, telefon, adres gibi bilgiler yazma.</p>
+</section>
+
+<style>
+.ed{display:grid;gap:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;scroll-snap-align:start;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font-weight:900;font-size:15px;cursor:pointer;min-height:44px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pane{display:none;background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:14px}
+.pane.on{display:block}
+.pane h2{font-size:16px;margin:16px 0 8px}
+.pane h2:first-child{margin-top:2px}
+.sw{display:flex;flex-wrap:wrap;gap:9px}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--sel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:9px}
+.grid button{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:4px 4px 6px;cursor:pointer;display:grid;gap:2px;justify-items:center;font-size:12.5px;font-weight:800;color:var(--muted);min-height:44px;line-height:1.15}
+.grid button .pv{width:100%;aspect-ratio:1;display:block;overflow:hidden;border-radius:12px}
+.grid button svg{width:100%;height:100%;display:block}
+.grid button[aria-pressed=true]{border-color:var(--sel);color:var(--ink);background:var(--paper)}
+.grid button:focus-visible,.sw button:focus-visible,.tabs button:focus-visible,.go:focus-visible,.dice:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.off{opacity:.45;pointer-events:none}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}
+@media(min-width:860px){.bar{position:static;padding:0;background:none}}
+.go{display:block;width:100%;max-width:1008px;margin:0 auto;border:0;background:var(--red);color:#fff;font-weight:900;font-size:19px;padding:15px;border-radius:18px;cursor:pointer;box-shadow:0 4px 0 var(--red2)}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red2)}
+.go[disabled]{opacity:.55;cursor:default}
+</style>
+<section class="ed" aria-label="Tasarım">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panes"></div>
+  <div class="bar"><button class="go" id="go" type="button">Karakterim hazır</button></div>
+</section>
+</main>
+
+<style>
+.peek{position:fixed;top:12px;right:12px;width:86px;height:86px;border-radius:50%;background:var(--paper);border:3px solid var(--red);box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden;z-index:6;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .2s,transform .2s}
+.peek.on{opacity:1;transform:none}
+.peek svg{width:100%;height:100%;display:block}
+@media(min-width:860px){.peek{display:none}}
+</style>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<style>
+.done{position:fixed;inset:0;background:rgba(31,24,20,.55);display:none;place-items:center;padding:16px;z-index:9}
+.done.on{display:grid}
+.card{background:var(--paper);border-radius:26px;max-width:460px;width:100%;padding:20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3);max-height:92vh;overflow:auto}
+.card .mini{width:120px;margin:0 auto}
+.card .mini svg{width:100%;height:auto;display:block}
+.card h2{font-size:25px}
+.card p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.code{margin:12px 0;background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:10px 12px;font:700 12.5px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;user-select:all;text-align:left;max-height:120px;overflow:auto}
+.ok{color:#2f8a6a!important;font-weight:900;min-height:22px}
+.ig{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;max-width:100%;border:2px solid var(--line);background:#fff;color:var(--ink,#3a2a22);border-radius:16px;padding:10px 14px;text-decoration:none;min-height:52px}
+.ig svg{width:26px;height:26px;flex:none;color:#c13584}
+.ig span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.ig b{font-weight:900;font-size:16px}.ig small{color:var(--muted);font-weight:800;font-size:13px}
+.ig:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gsel{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+.gsel span{font-weight:900;color:var(--muted);font-size:14px;margin-right:4px}
+.gsel button{flex:1;max-width:150px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:14px;font:inherit;font-weight:900;font-size:15px;color:var(--muted);cursor:pointer}
+.gsel button[aria-pressed="true"]{border-color:var(--red);color:var(--red);background:#fff5f2}
+.gsel button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.back{margin-top:6px;background:none;border:0;color:var(--muted);font-weight:800;padding:10px;cursor:pointer;text-decoration:underline;min-height:44px}
+</style>
+<div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="tDone">
+  <div class="card">
+    <div class="mini" id="mini"></div>
+    <h2 id="tDone">Harika görünüyorsun!</h2>
+    <p id="tDoneP">Aşağıdaki kodu kopyala ve Instagram’da @dondurmaci_usta hesabına DM olarak gönder. Seçilirsen güncelleme beklemeden dükkâna gelirsin.</p>
+    <div class="code" id="code"></div>
+    <button class="go" id="copy" type="button">Kodu kopyala</button>
+    <a class="ig" id="ig" href="https://www.instagram.com/dondurmaci_usta" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span><b id="igT">Instagram’dan DM gönder</b><small>@dondurmaci_usta</small></span></a>
+    <p class="ok" id="ok" aria-live="polite"></p>
+    <p id="tNote" style="font-size:13px">Herkesi ekleyemeyebiliriz; uygun olmayan isimleri eklemiyoruz.</p>
+    <button class="back" id="back" type="button">Düzenlemeye dön</button>
+  </div>
+</div>
+<script>
+const ICON_B64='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';
+const FLAVORS = {
+  sade:    { name: 'Sade',     word: 'sade' },
+  kakao:   { name: 'Çikolata', word: 'çikolata' },
+  cilek:   { name: 'Çilek',    word: 'çilek' },
+  fistik:  { name: 'Fıstık',   word: 'fıstık' },
+  limon:   { name: 'Limon',    word: 'limon' },
+  karamel: { name: 'Karamel',  word: 'karamel' },
+};
+const TOPPINGS = {
+  cikSos:     { name: 'Çikolata sosu', short: 'Çikolata', word: 'çikolata sosu', type: 'sauce', c: '#4a2516' },
+  cilekSos:   { name: 'Çilek sosu',    short: 'Çilek',    word: 'çilek sosu',    type: 'sauce', c: '#d8344f' },
+  karamelSos: { name: 'Karamel sosu',  short: 'Karamel',  word: 'karamel sosu',  type: 'sauce', c: '#c97a1e' },
+  fistikP:    { name: 'Antep fıstığı', short: 'Fıstık',   word: 'Antep fıstığı', type: 'shaker', c: '#8fb85a' },
+  hindistan:  { name: 'Hindistan cevizi', short: 'H. cevizi', word: 'hindistan cevizi', type: 'shaker', c: '#f4efe4' },
+  seker:      { name: 'Renkli şeker',  short: 'Şeker',    word: 'renkli şeker',  type: 'shaker', c: '#f2b544' },
+  pamuk:      { name: 'Pamuk şeker',   short: 'Pamuk',    word: 'pamuk şeker',   type: 'cotton', c: '#f7a8c8', price: 9 },
+};
+const FRUITS = {
+  muz:   { name: 'Muz',           word: 'muz' },
+  cilekM:{ name: 'Çilek',         word: 'taze çilek' },
+  kivi:  { name: 'Kivi',          word: 'kivi' },
+  yaban: { name: 'Yaban mersini', word: 'yaban mersini' },
+};
+const CONTAINERS = {
+  kulah:  { name: 'Külah',  loc: 'Külahta', price: 2 },
+  kase:   { name: 'Kase',   loc: 'Kasede',  price: 2 },
+  waffle: { name: 'Waffle', loc: "Waffle'da", price: 15 },
+};
+'use strict';
+/* =========================================================
+   KIVAM — Çizimler (tamamı vektör, emoji yok)
+   ========================================================= */
+let _uid = 0;
+const uid = p => p + (++_uid);
+
+function shade(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [n >> 16, n >> 8 & 255, n & 255].map(x => Math.max(0, Math.min(255, Math.round(a < 0 ? x * (1 + a) : x + (255 - x) * a))));
+  return '#' + ch.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+
+// ---------- İkonlar ----------
+const ICON = {
+  pause: `<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.6" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.6" fill="currentColor"/></svg>`,
+  coin: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f2b544"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#d99a22" stroke-width="1.4"/><text x="12" y="16.2" text-anchor="middle" font-size="11" font-weight="800" fill="#8a5a0c" font-family="system-ui">₺</text></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.8c0-.4.4-.8.8-.8h4.4c.4 0 .8.4.8.8V7M6.5 7l.9 12.2c.1.9.8 1.8 1.8 1.8h5.6c1 0 1.7-.9 1.8-1.8L17.5 7M10 11v6M14 11v6"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>`,
+  star: (on = true, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="${on ? '#f2b544' : '#e9dcc8'}" stroke="${on ? '#d99a22' : '#dccbb2'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+  sound: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.6 6.4a7.6 7.6 0 0 1 0 11.2"/></svg>`,
+  mute: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+};
+
+// ---------- Dondurma ----------
+const FLAVOR_ART = {
+  sade:    { c: '#f7ecd3', detail: (x, y) => dots(x, y, '#8a6a3c', 7, .9) },
+  kakao:   { c: '#7a4a33', detail: (x, y) => dots(x, y, '#4e2b1c', 6, 1.8) },
+  cilek:   { c: '#f2a0b4', detail: (x, y) => dots(x, y, '#d0506d', 8, 1.2) },
+  fistik:  { c: '#a9c97a', detail: (x, y) => chunks(x, y, '#6f9a45', 6) },
+  limon:   { c: '#f6e48a', detail: (x, y) => dots(x, y, '#e3b92f', 7, 1) },
+  karamel: { c: '#dca15a', detail: (x, y) => `<path d="M${x - 18} ${y - 2} q9 -10 18 0 t18 0" fill="none" stroke="#b5732e" stroke-width="3" stroke-linecap="round" opacity=".8"/>` },
+};
+const DOT_POS = [[-14, -8], [10, -14], [16, 4], [-4, 6], [-18, 8], [4, -2], [12, 14], [-10, -18]];
+function dots(x, y, col, n, r) { return DOT_POS.slice(0, n).map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="${col}" opacity=".75"/>`).join(''); }
+function chunks(x, y, col, n) { return DOT_POS.slice(0, n).map(([dx, dy], i) => `<rect x="${x + dx - 2.5}" y="${y + dy - 2}" width="5" height="4" rx="1.2" fill="${col}" transform="rotate(${i * 37} ${x + dx} ${y + dy})"/>`).join(''); }
+
+function scoopSVG(x, y, flavor, anim, gid) {
+  const f = FLAVOR_ART[flavor], c = f.c, d = shade(c, -.16);
+  let ruffle = '';
+  for (let i = -3; i <= 3; i++) ruffle += `<circle cx="${x + i * 10.3}" cy="${y + 21 - Math.abs(i) * 1.8}" r="8.5" fill="${d}"/>`;
+  return `<g class="${anim ? 'drop' : ''}">
+    ${ruffle}
+    <circle cx="${x}" cy="${y}" r="31" fill="${c}"/>
+    <circle cx="${x}" cy="${y}" r="31" fill="url(#${gid})"/>
+    ${f.detail(x, y)}
+    <ellipse cx="${x - 11}" cy="${y - 15}" rx="10" ry="5.5" fill="#fff" opacity=".55" transform="rotate(-28 ${x - 11} ${y - 15})"/>
+  </g>`;
+}
+
+function containerSVG(type, id) {
+  if (type === 'kulah') {
+    return `<defs><clipPath id="${id}"><path d="M44 150 L116 150 L80 228 Z"/></clipPath></defs>
+      <path d="M44 150 L116 150 L80 228 Z" fill="#e3a65e"/>
+      <g clip-path="url(#${id})" stroke="#c98a45" stroke-width="2.4">${[...Array(9)].map((_, i) => `<line x1="${20 + i * 16}" y1="140" x2="${-40 + i * 16}" y2="232"/><line x1="${-20 + i * 16}" y1="140" x2="${40 + i * 16}" y2="232"/>`).join('')}</g>
+      <path d="M80 228 L116 150 L104 150 Z" fill="#000" opacity=".08"/>
+      <rect x="38" y="143" width="84" height="14" rx="7" fill="#d9944a"/>
+      <rect x="44" y="145" width="40" height="4" rx="2" fill="#fff" opacity=".3"/>`;
+  }
+  if (type === 'kase') {
+    return `<defs><clipPath id="${id}"><path d="M36 152 L124 152 L114 214 Q80 224 46 214 Z"/></clipPath></defs>
+      <path d="M36 152 L124 152 L114 214 Q80 224 46 214 Z" fill="#fffaf2"/>
+      <g clip-path="url(#${id})">${[...Array(7)].map((_, i) => `<rect x="${30 + i * 16}" y="148" width="8" height="80" fill="#f0a3b5" transform="skewX(${(i - 3) * 1.5})"/>`).join('')}
+        <rect x="30" y="148" width="100" height="80" fill="url(#${id}g)"/></g>
+      <defs><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".06"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
+      <rect x="31" y="145" width="98" height="12" rx="6" fill="#fffaf2" stroke="#ead9c2" stroke-width="1.5"/>`;
+  }
+  // waffle kase
+  let scal = 'M30 150';
+  for (let i = 0; i < 7; i++) scal += ` q7 -9 14.3 0`;
+  return `<defs><clipPath id="${id}"><path d="${scal} L116 206 Q80 226 44 206 Z"/></clipPath></defs>
+    <path d="${scal} L116 206 Q80 226 44 206 Z" fill="#e8b264"/>
+    <g clip-path="url(#${id})" stroke="#c98a45" stroke-width="3">${[...Array(8)].map((_, i) => `<line x1="${26 + i * 15}" y1="135" x2="${26 + i * 15}" y2="230"/><line x1="20" y1="${150 + i * 12}" x2="140" y2="${150 + i * 12}"/>`).join('')}</g>
+    <path d="${scal}" fill="none" stroke="#d3974a" stroke-width="4" stroke-linejoin="round"/>`;
+}
+
+const SCOOP_POS = [[80, 126], [76, 86], [83, 47]];
+function toppingSVG(t, n) {
+  const top = SCOOP_POS[n - 1];
+  if (!top) return '';
+  const [x, y] = top;
+  if (t === 'cikSos') {
+    return `<path d="M${x - 27} ${y - 12} q8 -14 17 -6 q7 7 14 -4 q8 -10 16 0 q6 6 7 10" fill="none" stroke="#4a2516" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M${x - 22} ${y - 9} v9 M${x + 4} ${y - 13} v13 M${x + 24} ${y - 6} v7" stroke="#4a2516" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${x + 4}" cy="${y + 1}" r="3.4" fill="#4a2516"/>
+      <path d="M${x - 16} ${y - 15} q5 -4 9 -2" stroke="#fff" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>`;
+  }
+  const pts = [];
+  for (let k = 0; k < n; k++) {
+    const [sx, sy] = SCOOP_POS[k];
+    [[-16, -16], [6, -24], [20, -8], [-4, -6], [-22, 2], [14, 6], [0, 14], [-12, 12]].forEach(([dx, dy], j) => { if (k === n - 1 || j % 2 === 0) pts.push([sx + dx, sy + dy, j]); });
+  }
+  if (t === 'fistikP') return pts.map(([px, py, j]) => `<rect x="${px - 3.5}" y="${py - 2.5}" width="7" height="5" rx="1.6" fill="${j % 2 ? '#7fae4a' : '#97c35c'}" stroke="#5d8a33" stroke-width=".8" transform="rotate(${j * 41} ${px} ${py})"/>`).join('');
+  if (t === 'hindistan') return pts.map(([px, py, j]) => `<line x1="${px - 3}" y1="${py}" x2="${px + 3}" y2="${py}" stroke="#fffdf7" stroke-width="2.6" stroke-linecap="round" transform="rotate(${j * 53} ${px} ${py})"/>`).join('');
+  if (t === 'seker') { const cols = ['#e4572e', '#3fa7d6', '#f2b544', '#8fb36a', '#c86bd6']; return pts.map(([px, py, j]) => `<rect x="${px - 3.2}" y="${py - 1.2}" width="6.4" height="2.4" rx="1.2" fill="${cols[j % 5]}" transform="rotate(${j * 47} ${px} ${py})"/>`).join(''); }
+  return '';
+}
+
+function iceCreamSVG(made, opts = {}) {
+  const id = uid('ic');
+  if (!made.c) {
+    return `<svg viewBox="0 0 160 232" class="ic-svg"><g opacity=".9"><path d="M44 150 L116 150 L80 228 Z" fill="none" stroke="#dccbb2" stroke-width="2.5" stroke-dasharray="6 6" stroke-linejoin="round"/>
+      <circle cx="80" cy="118" r="30" fill="none" stroke="#dccbb2" stroke-width="2.5" stroke-dasharray="6 6"/></g>
+      <text x="80" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#b8a48c">Kap seç</text></svg>`;
+  }
+  const gid = uid('sg');
+  const scoops = made.s.map((f, i) => scoopSVG(SCOOP_POS[i][0], SCOOP_POS[i][1] + (made.c === 'kulah' ? 0 : 2), f, opts.animLast && i === made.s.length - 1, gid)).join('');
+  const tops = made.s.length ? made.t.map(t => toppingSVG(t, made.s.length)).join('') : '';
+  return `<svg viewBox="0 0 160 232" class="ic-svg"><defs><radialGradient id="${gid}" cx=".38" cy=".32" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient></defs><ellipse cx="80" cy="226" rx="34" ry="5" fill="#000" opacity=".08"/>${containerSVG(made.c, id)}${scoops}${tops}</svg>`;
+}
+
+// ---------- Tezgâh butonları ----------
+function tubSVG(flavor) {
+  const c = FLAVOR_ART[flavor].c, d = shade(c, -.2);
+  return `<svg viewBox="0 0 64 64"><circle cx="32" cy="33" r="29" fill="#c8cfd5"/><circle cx="32" cy="31" r="29" fill="#e6eaee"/><circle cx="32" cy="31" r="24" fill="${c}"/>
+    <path d="M18 34 q7 -12 16 -6 q8 5 2 12 q-6 5 -11 -1" fill="none" stroke="${d}" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M38 18 q8 3 9 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>`;
+}
+function jarSVG(t) {
+  const fill = { cikSos: '#4a2516', fistikP: '#8fb85a', hindistan: '#fbf6ea', seker: '#f2b544' }[t];
+  let bits = '';
+  if (t === 'fistikP') bits = [[18, 40], [28, 46], [36, 38], [22, 50], [33, 52]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="6" height="4.5" rx="1.4" fill="#6f9a45" transform="rotate(${i * 40} ${x + 3} ${y + 2})"/>`).join('');
+  if (t === 'hindistan') bits = [[18, 42], [27, 48], [35, 40], [24, 53], [34, 53]].map(([x, y], i) => `<line x1="${x}" y1="${y}" x2="${x + 6}" y2="${y}" stroke="#d9cdb4" stroke-width="2" stroke-linecap="round" transform="rotate(${i * 50} ${x + 3} ${y})"/>`).join('');
+  if (t === 'seker') bits = [[18, 42, '#e4572e'], [27, 48, '#3fa7d6'], [35, 40, '#fff'], [24, 53, '#8fb36a'], [34, 53, '#c86bd6']].map(([x, y, c], i) => `<rect x="${x}" y="${y}" width="6" height="2.4" rx="1.2" fill="${c}" transform="rotate(${i * 50} ${x + 3} ${y})"/>`).join('');
+  if (t === 'cikSos') bits = `<path d="M15 34 q6 4 11 0 t11 0 t11 0" fill="none" stroke="#6b3a22" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 54 64"><rect x="9" y="18" width="36" height="42" rx="9" fill="#eef4f4" stroke="#cfdcdc" stroke-width="1.5"/>
+    <path d="M11 32 h32 v20 a8 8 0 0 1 -8 8 h-16 a8 8 0 0 1 -8 -8z" fill="${fill}"/>${bits}
+    <rect x="12" y="10" width="30" height="10" rx="4" fill="#d6453d"/><rect x="15" y="12" width="12" height="3" rx="1.5" fill="#fff" opacity=".35"/>
+    <rect x="13" y="24" width="5" height="26" rx="2.5" fill="#fff" opacity=".55"/></svg>`;
+}
+function containerIcon(type) {
+  const id = uid('ci');
+  return `<svg viewBox="22 128 116 104">${containerSVG(type, id)}</svg>`;
+}
+
+// ---------- Karakterler ----------
+// Ruj: ağız çizgisi kırmızıya döner, kapalı ağızda dolgun dudak
+function glamMouth(m) {
+  if (m === 'neutral' || !m || m === 'talk') return `<path d="M90 125 q5 -4 10 -1 q5 -3 10 1 q-5 7 -10 7 q-5 0 -10 -7z" fill="#c23a4e"/><path d="M92 126 q8 2 16 0" stroke="#8e2536" stroke-width="1.2" fill="none"/>`;
+  return mouthPath(m).replace(/#3a2a22/g, '#b5303f').replace(/#5a2a22/g, '#8e2536');
+}
+function mouthPath(m) {
+  switch (m) {
+    case 'happy': return `<path d="M88 124 Q100 137 112 124" fill="none" stroke="#3a2a22" stroke-width="3.4" stroke-linecap="round"/>`;
+    case 'laugh': return `<path d="M86 121 Q100 146 114 121 Z" fill="#5a2a22"/><path d="M93 132 Q100 140 107 132 Q100 128 93 132" fill="#ef8a8a"/>`;
+    case 'annoyed': return `<path d="M90 130 Q100 124 110 130" fill="none" stroke="#3a2a22" stroke-width="3.4" stroke-linecap="round"/>`;
+    case 'sad': return `<path d="M89 132 Q100 122 111 132" fill="none" stroke="#3a2a22" stroke-width="3.4" stroke-linecap="round"/>`;
+    case 'surprised': return `<ellipse cx="100" cy="128" rx="6" ry="7.5" fill="#5a2a22"/>`;
+    case 'talk': return `<path d="M90 124 Q100 134 110 124 Q100 128 90 124" fill="#5a2a22" stroke="#3a2a22" stroke-width="2" stroke-linejoin="round"/>`;
+    case 'wink': return `<path d="M87 123 Q100 138 113 122" fill="none" stroke="#3a2a22" stroke-width="3.4" stroke-linecap="round"/>`;
+    case 'smirk': return `<path d="M90 127 Q104 131 113 121" fill="none" stroke="#3a2a22" stroke-width="3.4" stroke-linecap="round"/>`;
+    case 'tongue': return `<path d="M86 121 Q100 140 114 121 Z" fill="#5a2a22"/><path d="M93 128 q7 14 14 0z" fill="#ef7f86"/><path d="M100 129 v6" stroke="#d2646c" stroke-width="1.4"/>`;
+    case 'kiss': return `<path d="M98 122 q-5 3 0 6 q-5 3 0 6" fill="none" stroke="#3a2a22" stroke-width="3" stroke-linecap="round"/>`;
+    default: return `<path d="M91 125 Q100 131 109 125" fill="none" stroke="#3a2a22" stroke-width="3.2" stroke-linecap="round"/>`;
+  }
+}
+function eyes(m, look) {
+  if (look.shades) return '';
+  const lash = look.lash ? `<path d="M76 99 l-4 -3 M78 96 l-2 -4 M124 99 l4 -3 M122 96 l2 -4" stroke="#2a1a14" stroke-width="2" stroke-linecap="round"/>` : '';
+  if (m === 'wink' || m === 'kiss') return `<g>${m === 'kiss' ? '<path d="M79 104 q5 -7 10 0" fill="none" stroke="#3a2a22" stroke-width="3.2" stroke-linecap="round"/>' : `<ellipse cx="84" cy="103" rx="4" ry="4.6" fill="#3a2a22"/><circle cx="85.6" cy="101" r="1.5" fill="#fff"/>`}<path d="M110 104 q6 5 12 0" fill="none" stroke="#3a2a22" stroke-width="3.2" stroke-linecap="round"/>${lash}</g>`;
+  if (m === 'smirk' || m === 'tongue') m = m === 'tongue' ? 'laugh' : 'neutral';
+  if (lash) { const r = eyes(m, Object.assign({}, look, { lash: false })); return r + lash; }
+  if (m === 'happy' || m === 'laugh') return `<path d="M79 104 q5 -7 10 0 M111 104 q5 -7 10 0" fill="none" stroke="#3a2a22" stroke-width="3.2" stroke-linecap="round"/>`;
+  if (m === 'annoyed') return `<g><path d="M78 101 h12 M110 101 h12" stroke="#3a2a22" stroke-width="2.6" stroke-linecap="round"/><circle cx="84" cy="105" r="3.4" fill="#3a2a22"/><circle cx="116" cy="105" r="3.4" fill="#3a2a22"/></g>`;
+  const sz = m === 'surprised' ? 5.6 : 4.6;
+  return `<g class="blink"><ellipse cx="84" cy="103" rx="${sz - .6}" ry="${sz}" fill="#3a2a22"/><ellipse cx="116" cy="103" rx="${sz - .6}" ry="${sz}" fill="#3a2a22"/>
+    <circle cx="85.6" cy="101" r="1.5" fill="#fff"/><circle cx="117.6" cy="101" r="1.5" fill="#fff"/></g>`;
+}
+function brows(m, col, st) {
+  if (m === 'wink' || m === 'smirk') return `<path d="${m === 'wink' ? 'M77 90 q7 -5 14 0 M109 94 q7 -3 14 1' : 'M77 93 q7 -3 14 0 M109 89 q7 -5 14 0'}" fill="none" stroke="${col}" stroke-width="${st === 'thick' ? 5.2 : st === 'thin' ? 2.4 : 3.6}" stroke-linecap="round"/>`;
+  if (m === 'tongue' || m === 'kiss') m = 'happy';
+  const p = { annoyed: 'M76 92 L92 96 M124 92 L108 96', sad: 'M77 95 L91 91 M123 95 L109 91', surprised: 'M77 88 q7 -5 14 0 M109 88 q7 -5 14 0' }[m] || 'M77 92 q7 -4 14 0 M109 92 q7 -4 14 0';
+  return `<path d="${st === 'arch' && !m.match(/annoyed|sad/) ? 'M76 93 q8 -8 16 -1 M108 92 q8 -7 16 1' : p}" fill="none" stroke="${col}" stroke-width="${st === 'thick' ? 5.2 : st === 'thin' ? 2.4 : 3.6}" stroke-linecap="round"/>`;
+}
+
+// Şapkanın altından görünen saç: oyuncunun kendi saç tipine göre (NPC'lerde şapkanın varsayılan yan saçı)
+function hatSides(look, hc, rim, dflt) {
+  const u = look.underHair; if (u === undefined) return dflt;
+  const L = d => d, R = d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${200 - +x} ${y}`);
+  const both = (d, o = '') => `<path d="${L(d)}" fill="${hc}"${o}/><path d="${R(d)}" fill="${hc}"${o}/>`;
+  const burn = `M57 ${rim} C55 ${rim + 8} 56 100 59 110 L65 108 C63 100 63 ${rim + 6} 66 ${rim - 1} Z`;
+  switch (u) {
+    case 'bald': return '';
+    case 'mohawk': return both(burn, ' opacity=".3"');
+    case 'short': case 'slick': case 'quiff': return both(burn);
+    case 'messy': return both(burn) + `<path d="M66 ${rim} l4 7 l4 -6 l4 7 l3 -7 M122 ${rim} l3 7 l4 -7 l4 6 l3 -6" fill="${hc}" stroke="${hc}" stroke-width="2" stroke-linejoin="round"/>`;
+    case 'curly': return [[58, rim + 2, 9], [53, rim + 14, 9], [53, rim + 27, 8.5], [60, 110, 8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/><circle cx="${200 - x}" cy="${y}" r="${r}" fill="${hc}"/>`).join('');
+    case 'afro': return [[56, rim, 13], [48, rim + 14, 13], [47, rim + 30, 12], [54, 116, 11]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/><circle cx="${200 - x}" cy="${y}" r="${r}" fill="${hc}"/>`).join('');
+    case 'long': case 'braids': return both(`M58 ${rim - 2} C50 104 50 128 54 150 L64 146 C60 126 60 104 68 ${rim} Z`);
+    case 'bob': return both(`M58 ${rim - 2} C48 106 48 132 52 144 Q60 148 68 142 C62 124 62 104 68 ${rim} Z`);
+    case 'ponytail': case 'bun': return both(`M58 ${rim - 2} C52 100 54 116 58 124 L66 120 C62 108 62 98 68 ${rim} Z`);
+    default: return both(burn);
+  }
+}
+function personSVG(look, mood = 'neutral', vb = '0 0 200 236') {
+  const sk = look.skin, skd = shade(sk, -.12), hc = look.hairColor, sh = look.shirt;
+  const s = look.kid ? .84 : 1, ty = look.kid ? 40 : 0;
+  let back = '', front = '', body = '', acc = '';
+  // Gövde
+  // İri yapılı karakterde (Faysal) omuzlar geniş
+  body = look.big ? `<path d="M6 236 C6 178 46 160 100 160 C154 160 194 178 194 236 Z" fill="${sh}"/><path d="M40 200 q8 -18 26 -26 M160 200 q-8 -18 -26 -26" stroke="${shade(sh, -.18)}" stroke-width="3" fill="none" opacity=".6"/>` : `<path d="M28 236 C28 186 56 166 100 166 C144 166 172 186 172 236 Z" fill="${sh}"/>`;
+  if (look.outfit === 'suit') body += `<path d="M100 168 L84 236 L72 236 L66 178 Z M100 168 L116 236 L128 236 L134 178 Z" fill="${shade(sh, -.2)}"/><path d="M88 166 L100 182 L112 166 Z" fill="#fff"/><path d="M97 176 L103 176 L106 214 L100 222 L94 214 Z" fill="#b8423a"/>`;
+  if (look.outfit === 'jacket') body += `<path d="M84 167 L100 236 L116 167 Q100 176 84 167 Z" fill="#f4f1ea"/><path d="M84 167 L72 200 L90 236 M116 167 L128 200 L110 236" fill="none" stroke="${shade(sh, -.3)}" stroke-width="3.2" stroke-linejoin="round"/><path d="M128 206 h14" stroke="${shade(sh, -.3)}" stroke-width="2.4"/><circle cx="92" cy="214" r="2.2" fill="${shade(sh, -.35)}"/>`;
+  if (look.outfit === 'polo') body += `<path d="M86 166 L100 184 L114 166 Z" fill="${shade(sh, .25)}"/><circle cx="100" cy="194" r="2" fill="#fff"/><circle cx="100" cy="204" r="2" fill="#fff"/>${look.logo ? `<text x="136" y="206" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="system-ui">${look.logo}</text>` : ''}`;
+  if (look.outfit === 'cardigan') body += `<path d="M100 168 L92 236 M100 168 L108 236" stroke="${shade(sh, -.25)}" stroke-width="4"/><circle cx="100" cy="196" r="3" fill="${shade(sh, -.3)}"/><circle cx="100" cy="214" r="3" fill="${shade(sh, -.3)}"/>`;
+  if (look.outfit === 'blouse') body += `<path d="M84 167 Q100 200 116 167 Z" fill="${skd}"/><path d="M84 167 Q100 200 116 167" fill="none" stroke="${shade(sh, -.25)}" stroke-width="3"/><path d="M88 176 Q100 190 112 176" fill="none" stroke="#e8c36a" stroke-width="1.6"/><circle cx="100" cy="190" r="3" fill="#e8c36a"/><path d="M60 190 q10 6 18 0 M122 190 q10 6 18 0" stroke="${shade(sh, .2)}" stroke-width="2" fill="none" opacity=".6"/>`;
+  if (look.outfit === 'tee') body += `<path d="M84 168 Q100 180 116 168" fill="none" stroke="${shade(sh, -.2)}" stroke-width="4"/>`;
+  if (look.outfit === 'tourist') body += `<path d="M84 168 Q100 180 116 168" fill="none" stroke="${shade(sh, -.2)}" stroke-width="4"/><path d="M66 176 L120 222" stroke="#3a2a22" stroke-width="3"/><rect x="108" y="210" width="26" height="18" rx="4" fill="#3a3a3a"/><circle cx="121" cy="219" r="5.5" fill="#6aa0c8" stroke="#222" stroke-width="2"/>`;
+  if (look.outfit === 'hoodie') body += `<path d="M70 176 Q100 200 130 176" fill="none" stroke="${shade(sh, -.18)}" stroke-width="6"/><path d="M92 190 v18 M108 190 v18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`;
+  if (look.outfit === 'apron') { const ap = look.apron || '#f2e3c6'; body += `<path d="M84 168 Q100 180 116 168" fill="none" stroke="${shade(sh, -.2)}" stroke-width="4"/><path d="M74 188 h52 v48 h-52z" fill="${ap}"/><path d="M74 188 L84 168 M126 188 L116 168" stroke="${shade(ap, -.2)}" stroke-width="4"/><rect x="88" y="206" width="24" height="14" rx="3" fill="${shade(ap, -.1)}"/>`; }
+  if (look.outfit === 'vest') body += look.vest
+    ? `<path d="M58 182 L88 168 L94 236 L52 236 Z M142 182 L112 168 L106 236 L148 236 Z" fill="${look.vest}"/><path d="M66 206 h18 M116 206 h18" stroke="${shade(look.vest, -.2)}" stroke-width="3"/><rect x="62" y="212" width="20" height="14" rx="2" fill="${shade(look.vest, -.12)}"/><rect x="118" y="212" width="20" height="14" rx="2" fill="${shade(look.vest, -.12)}"/>`
+    : `<path d="M66 178 L88 168 L92 236 L64 236 Z M134 178 L112 168 L108 236 L136 236 Z" fill="#f28a2e"/><path d="M66 206 h26 M108 206 h26 M65 220 h27 M108 220 h28" stroke="#e8f0f2" stroke-width="5"/>`;
+  if (look.outfit === 'uniform') body += `<path d="M86 166 L100 184 L114 166 Z" fill="#dfe6ee"/><path d="M100 184 v52" stroke="${shade(sh, -.25)}" stroke-width="2"/><circle cx="100" cy="198" r="2.4" fill="#d9b44a"/><circle cx="100" cy="214" r="2.4" fill="#d9b44a"/><path d="M118 192 l8 -4 l8 4 v8 q-8 6 -16 0z" fill="#d9b44a"/><rect x="58" y="180" width="18" height="6" rx="2" fill="${shade(sh, -.25)}"/><rect x="124" y="180" width="18" height="6" rx="2" fill="${shade(sh, -.25)}"/>`;
+  if (look.outfit === 'coat') body += `<path d="M100 168 L90 236 M100 168 L110 236" stroke="${shade(sh, -.25)}" stroke-width="5"/><rect x="62" y="200" width="18" height="16" rx="3" fill="${shade(sh, .2)}" transform="rotate(-8 71 208)"/><path d="M64 204 l14 -2 M66 210 l14 -2" stroke="${shade(sh, -.3)}" stroke-width="1.4" stroke-dasharray="2 2"/><path d="M80 166 q20 12 40 0 l-4 10 q-16 8 -32 0z" fill="#8a3b2e"/>`;
+  // Yeni kıyafetler
+  if (look.outfit === 'doctor') body += `<path d="M84 167 L100 200 L116 167 Z" fill="${shade(sh, .1)}"/><path d="M60 182 Q70 170 86 166 L96 236 L56 236 Z M140 182 Q130 170 114 166 L104 236 L144 236 Z" fill="#fbfbf8"/>
+    <path d="M86 166 L96 236 M114 166 L104 236" stroke="#d9dee2" stroke-width="2"/><rect x="118" y="196" width="16" height="12" rx="2" fill="#eef1f3" stroke="#d9dee2"/><path d="M121 196 v-5" stroke="#2f6fd6" stroke-width="2"/>
+    <path d="M78 170 Q70 204 92 210 Q108 212 112 196" fill="none" stroke="#3a3f47" stroke-width="3"/><circle cx="112" cy="194" r="5" fill="#b9c3cb" stroke="#3a3f47" stroke-width="2"/>`;
+  if (look.outfit === 'chef') body += `<path d="M30 236 C30 188 58 166 100 166 C142 166 170 188 170 236 Z" fill="#fbfaf6"/><path d="M84 168 Q100 178 116 168 L118 176 Q100 186 82 176 Z" fill="#eceae3"/>
+    <path d="M100 178 L128 236" stroke="#e1ddd2" stroke-width="2.4"/>${[[108, 192], [116, 208], [124, 224], [92, 192], [84, 208]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#d6cfbf"/>`).join('')}
+    <path d="M82 172 q18 10 36 0" fill="none" stroke="${look.neck || '#d6453d'}" stroke-width="7" stroke-linecap="round"/>`;
+  if (look.outfit === 'overalls') { const ov = look.overall || '#3f6fb0'; body += `<path d="M76 196 h48 v40 h-48z" fill="${ov}"/><path d="M80 196 L74 168 M120 196 L126 168" stroke="${ov}" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="80" cy="198" r="3" fill="#f2c230"/><circle cx="120" cy="198" r="3" fill="#f2c230"/><rect x="90" y="206" width="20" height="14" rx="3" fill="${shade(ov, -.18)}"/>`; }
+  if (look.outfit === 'dress') body += `<path d="M84 167 Q100 186 116 167" fill="${skd}"/><path d="M84 167 Q100 186 116 167" fill="none" stroke="${shade(sh, -.25)}" stroke-width="3"/>
+    ${[[70, 196], [92, 214], [118, 200], [136, 222], [104, 230], [80, 226], [128, 184]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#fff" opacity=".5"/>`).join('')}<path d="M62 216 Q100 226 138 216" stroke="${shade(sh, -.25)}" stroke-width="4" fill="none"/>`;
+  if (look.outfit === 'sweater') body += `<path d="M84 168 Q100 180 116 168" fill="none" stroke="${shade(sh, -.22)}" stroke-width="6"/>
+    <path d="M40 204 ${[...Array(12)].map((_, i) => `l${5} ${i % 2 ? 6 : -6}`).join(' ')} M98 204 ${[...Array(12)].map((_, i) => `l${5} ${i % 2 ? 6 : -6}`).join(' ')}" fill="none" stroke="${shade(sh, .32)}" stroke-width="3"/>
+    <path d="M38 218 h124" stroke="${shade(sh, -.18)}" stroke-width="3" stroke-dasharray="4 4"/>`;
+  if (look.outfit === 'xmas') { const xp = look.knit || '#f4efe4', xg = look.knit2 || '#2f6b4f';
+    const zig = y => `<path d="M36 ${y} ${[...Array(26)].map((_, i) => `l5 ${i % 2 ? 5 : -5}`).join(' ')}" fill="none" stroke="${xp}" stroke-width="2.6" stroke-linejoin="round"/>`;
+    const flake = (x, y, r) => `<path d="M${x} ${y - r} v${2 * r} M${x - r * .87} ${y - r / 2} l${r * 1.74} ${r} M${x - r * .87} ${y + r / 2} l${r * 1.74} ${-r}" stroke="${xp}" stroke-width="1.8" stroke-linecap="round"/>`;
+    body += `<path d="M84 168 Q100 180 116 168" fill="none" stroke="${shade(sh, -.25)}" stroke-width="6"/>
+    <path d="M36 192 h128 v8 h-128z M38 224 h124 v7 h-124z" fill="${xg}"/>${zig(205)}${zig(220)}
+    ${[[62, 212, 3.8], [100, 211, 4.6], [138, 212, 3.8], [81, 213, 2.4], [119, 213, 2.4]].map(([x, y, r]) => flake(x, y, r)).join('')}
+    ${[...Array(9)].map((_, i) => `<circle cx="${48 + i * 13}" cy="196" r="1.6" fill="${xp}"/>`).join('')}`; }
+  if (look.outfit === 'sport') body += `<path d="M100 168 v68" stroke="#e9eef2" stroke-width="3"/><rect x="97" y="180" width="6" height="8" rx="1" fill="#e9eef2"/><path d="M86 166 L100 176 L114 166" fill="none" stroke="${shade(sh, -.25)}" stroke-width="4"/>
+    <path d="M48 196 Q58 178 76 170 M152 196 Q142 178 124 170" stroke="#fff" stroke-width="4" fill="none" opacity=".9"/><path d="M44 206 Q54 186 72 176 M156 206 Q146 186 128 176" stroke="#fff" stroke-width="4" fill="none" opacity=".9"/>`;
+  if (look.outfit === 'smock') { const sm = look.apron || '#efe6d6'; body += `<path d="M30 236 C30 188 58 168 100 168 C142 168 170 188 170 236 Z" fill="${sm}"/><path d="M84 168 Q100 180 116 168" fill="none" stroke="${sh}" stroke-width="5"/>
+    ${[[66, 200, '#d6453d', 5], [128, 212, '#2f6fd6', 6], [96, 224, '#f2b544', 4], [142, 190, '#2f8a6a', 3.5], [76, 222, '#8a4fc0', 3.5], [114, 188, '#e4572e', 3]].map(([x, y, c, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".85"/>`).join('')}
+    <rect x="70" y="204" width="22" height="18" rx="3" fill="${shade(sm, -.1)}"/><path d="M76 204 v-10 M80 204 v-14" stroke="#8a5a3c" stroke-width="2.4" stroke-linecap="round"/>`; }
+  if (look.chain) acc += `<path d="M78 172 Q100 198 122 172" fill="none" stroke="#e8c467" stroke-width="3.2" stroke-dasharray="3 2"/><circle cx="100" cy="190" r="6" fill="#e8c467" stroke="#b8892b" stroke-width="1.4"/>`;
+  if (look.neckScarf) acc += `<path d="M76 168 Q100 186 124 168 L126 178 Q100 196 74 178 Z" fill="${look.neckScarf}"/><path d="M112 182 l8 30 l10 -4 l-6 -28z" fill="${shade(look.neckScarf, -.12)}"/>`;
+  if (look.camera) acc += `<path d="M76 170 L118 214" stroke="#2a2220" stroke-width="3"/><rect x="106" y="204" width="34" height="22" rx="4" fill="#2d2d36"/><circle cx="123" cy="215" r="7" fill="#5b6472" stroke="#9aa5ad" stroke-width="2"/><rect x="110" y="200" width="9" height="5" rx="1.5" fill="#2d2d36"/>`;
+  // Boyun aksesuarları (gardırop)
+  if (look.tie) { const t = look.tie, td = shade(t, -.22); acc += `<path d="M93 168 L100 162 L107 168 L103 175 H97 Z" fill="${td}"/><path d="M97 175 H103 L108 212 L100 222 L92 212 Z" fill="${t}"/><path d="M95 190 L106 182 M94 202 L107 193" stroke="${shade(t, .25)}" stroke-width="2" opacity=".6"/>`; }
+  if (look.pearls) acc += `<path d="M77 168 Q100 202 123 168" fill="none" stroke="#d9cfbd" stroke-width="1"/>` + [...Array(13)].map((_, i) => { const t = i / 12, x = 77 + t * 46, y = 168 + 4 * t * (1 - t) * 17; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === 6 ? 3.4 : 2.6}" fill="#f7f3ea" stroke="#cfc4ae" stroke-width=".8"/><circle cx="${(x - .8).toFixed(1)}" cy="${(y - .8).toFixed(1)}" r=".8" fill="#fff"/>`; }).join('');
+  if (look.nazarNeck) acc += `<path d="M78 170 Q100 190 122 170" fill="none" stroke="#3a2a22" stroke-width="1.6"/><circle cx="100" cy="185" r="7" fill="#2f6fd6"/><circle cx="100" cy="185" r="4.8" fill="#fff"/><circle cx="100" cy="185" r="3" fill="#8fc0ee"/><circle cx="100" cy="185" r="1.5" fill="#1b2a44"/><circle cx="97.6" cy="182.6" r="1.2" fill="#fff" opacity=".8"/>`;
+  if (look.bandana) { const b = look.bandana; acc += `<path d="M78 168 Q100 176 122 168 L100 198 Z" fill="${b}"/><path d="M78 168 Q100 176 122 168" fill="none" stroke="${shade(b, -.2)}" stroke-width="3"/>${[[92, 180], [104, 179], [98, 189], [88, 173], [112, 173]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".85"/>`).join('')}`; }
+  if (look.knitScarf) { const k = look.knitScarf, kd = shade(k, -.2); acc += `<path d="M72 166 Q100 186 128 166 L130 180 Q100 200 70 180 Z" fill="${k}"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${76 + i * 8} ${172 + Math.sin(i / 6 * Math.PI) * 9} v8" stroke="${kd}" stroke-width="2" opacity=".55"/>`).join('')}
+    <path d="M108 184 L114 222 L126 220 L118 182 Z" fill="${k}"/><path d="M110 196 L122 194 M112 206 L124 204" stroke="${look.knitStripe || '#fff'}" stroke-width="3" opacity=".8"/><path d="M114 222 v6 M117 222 v6 M120 221 v6 M123 221 v6" stroke="${kd}" stroke-width="1.6" stroke-linecap="round"/>`; }
+  if (look.bowtie) acc += `<path d="M100 172 l-12 -6 v14z M100 172 l12 -6 v14z" fill="${look.bowtie}"/><circle cx="100" cy="172" r="3" fill="${shade(look.bowtie, -.2)}"/>`;
+  if (look.tie) acc += `<path d="M86 166 L100 180 L114 166 L112 172 L100 184 L88 172 Z" fill="#f7f4ec"/><path d="M95 176 l5 -3 l5 3 l-2 5 h-6z" fill="${shade(look.tie, -.18)}"/><path d="M97 181 L92 214 L100 224 L108 214 L103 181 Z" fill="${look.tie}"/><path d="M95 194 l10 -5 M94 204 l12 -6" stroke="${shade(look.tie, .22)}" stroke-width="2" opacity=".6"/>`;
+  if (look.winterScarf) { const w = look.winterScarf; acc += `<path d="M68 168 Q100 192 132 168 L134 184 Q100 206 66 184 Z" fill="${w}"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${74 + i * 10} ${174 + Math.abs(i - 2.5) * -1.6 + 8} v8" stroke="${shade(w, -.15)}" stroke-width="2" opacity=".7"/>`).join('')}<path d="M110 186 L116 226 L130 222 L122 184 Z" fill="${shade(w, -.1)}"/><path d="M116 226 v4 M120 225 v4 M124 224 v4 M128 223 v4" stroke="${w}" stroke-width="2" stroke-linecap="round"/><path d="M112 196 l12 -3 M114 208 l12 -3" stroke="${shade(w, .25)}" stroke-width="2.4"/>`; }
+  if (look.pearls) acc += [...Array(11)].map((_, i) => { const t = i / 10, x = 80 + t * 40, y = 172 + Math.sin(t * Math.PI) * 16; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.1" fill="#f7f3ea" stroke="#d9cfbd" stroke-width=".8"/><circle cx="${(x - .9).toFixed(1)}" cy="${(y - .9).toFixed(1)}" r=".9" fill="#fff"/>`; }).join('');
+  if (look.nazarNeck) acc += `<path d="M80 170 Q100 192 120 170" fill="none" stroke="#3a2a22" stroke-width="1.6"/><circle cx="100" cy="188" r="6.5" fill="#2f6fd6"/><circle cx="100" cy="188" r="4.4" fill="#fff"/><circle cx="100" cy="188" r="2.8" fill="#8fc0ee"/><circle cx="100" cy="188" r="1.4" fill="#1b2a44"/>`;
+  if (look.medal) acc += `<path d="M86 168 L96 192 L104 192 L114 168 L106 168 L100 182 L94 168 Z" fill="#c62f2b"/><path d="M93 168 L99 182 M107 168 L101 182" stroke="#f2c230" stroke-width="1.4"/><circle cx="100" cy="200" r="10" fill="#e8c467" stroke="#b8892b" stroke-width="1.6"/><path d="M100 193.5 l1.9 4 4.4 .6 -3.2 3 .8 4.3 -3.9 -2.1 -3.9 2.1 .8 -4.3 -3.2 -3 4.4 -.6z" fill="#b8892b"/>`;
+  if (look.lights) { const C = ['#e4572e', '#f2c230', '#2f8a6a', '#2f6fd6'], P0 = [72, 168], P1 = [100, 198], P2 = [128, 168];
+    const at = t => [(1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * P1[0] + t * t * P2[0], (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * P1[1] + t * t * P2[1]];
+    acc += `<path d="M72 168 Q100 198 128 168" fill="none" stroke="#2c4a34" stroke-width="1.8"/>` + [...Array(9)].map((_, i) => { const t = (i + .5) / 9, [x, y] = at(t), c = C[i % 4], r = (t - .5) * 50;
+      return `<circle cx="${x.toFixed(1)}" cy="${(y + 4).toFixed(1)}" r="6" fill="${c}" opacity=".22"/><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})"><rect x="-1.6" y="-1" width="3.2" height="3" rx=".8" fill="#2c4a34"/><ellipse cx="0" cy="5.6" rx="2.7" ry="3.8" fill="${c}"/><ellipse cx="-.9" cy="4.6" rx=".8" ry="1.3" fill="#fff" opacity=".6"/></g>`; }).join(''); }
+  if (look.headphones) acc += `<path d="M66 172 Q100 196 134 172" fill="none" stroke="#2d2d36" stroke-width="6"/><rect x="58" y="160" width="14" height="20" rx="6" fill="#2d2d36"/><rect x="128" y="160" width="14" height="20" rx="6" fill="#2d2d36"/>`;
+  const neck = look.big ? `<path d="M80 134 h40 v30 q-20 10 -40 0z" fill="${skd}"/>` : `<path d="M86 136 h28 v32 q-14 8 -28 0z" fill="${skd}"/>`;
+
+  // Saç / başlık
+  switch (look.hair) {
+    case 'baldm':
+      front = `<path d="M58 98 q0 -16 8 -22 v26z M142 98 q0 -16 -8 -22 v26z" fill="${hc}"/><ellipse cx="88" cy="66" rx="12" ry="5" fill="#fff" opacity=".35"/>`;
+      acc += `<path d="M84 116 q8 -6 16 0 q8 -6 16 0 q-6 7 -16 3 q-10 4 -16 -3z" fill="${hc}"/>`;
+      break;
+    case 'scarf': {
+      const sc = look.scarf || '#7a5aa6', scd = shade(sc, -.2);
+      back = `<path d="M46 104 C42 50 158 50 154 104 C156 140 140 168 100 172 C60 168 44 140 46 104 Z" fill="${sc}"/>`;
+      front = `<path d="M52 110 C44 28 156 28 148 110 C142 90 126 80 100 80 C74 80 58 90 52 110 Z" fill="${sc}"/>
+        <path d="M60 98 C68 84 132 84 140 98" fill="none" stroke="${scd}" stroke-width="3"/>
+        ${[[70, 70], [92, 62], [116, 64], [134, 76], [60, 120], [140, 122]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".55"/>`).join('')}
+        <path d="M86 168 q14 14 28 0 l-6 22 h-16z" fill="${scd}"/>`;
+      break;
+    }
+    case 'cap': { // Beyzbol şapkası: tepe başı sarar, siperlik öne-sağa
+      const c = look.cap || '#e4572e', cd = shade(c, -.2);
+      front = hatSides(look, hc, 86, `<path d="M62 98 q6 -6 12 0 q6 -6 12 0" fill="${hc}"/>`) + `<path d="M56 88 C52 34 148 34 144 88 Q100 80 56 88 Z" fill="${c}"/>
+        <path d="M100 50 V82" stroke="${cd}" stroke-width="1.6" opacity=".55"/><path d="M78 56 Q72 68 71 84 M122 56 Q128 68 129 84" stroke="${cd}" stroke-width="1.4" fill="none" opacity=".4"/>
+        <path d="M96 84 C118 76 150 80 162 90 C148 96 118 96 96 92 Z" fill="${cd}"/><path d="M56 88 Q100 80 144 88" fill="none" stroke="${cd}" stroke-width="2.4"/><circle cx="100" cy="48" r="4" fill="${cd}"/>`;
+      break;
+    }
+    case 'long':
+      back = `<path d="M50 100 C42 26 158 26 150 100 L156 196 Q100 214 44 196 Z" fill="${hc}"/>`;
+      front = `<path d="M54 104 C46 30 154 30 146 104 C140 80 122 72 104 74 C96 88 74 94 54 104 Z" fill="${hc}"/>`;
+      if (look.shadesUp) acc += `<rect x="72" y="58" width="24" height="12" rx="6" fill="#2b2b33"/><rect x="104" y="58" width="24" height="12" rx="6" fill="#2b2b33"/><path d="M96 63 h8" stroke="#2b2b33" stroke-width="3"/>`;
+      break;
+    case 'flatcap': { // Kasket: yumuşak tepe, kısa kalın siperlik
+      const c = look.cap || '#6b5b4b', cd = shade(c, -.22);
+      front = hatSides(look, hc, 86, `<path d="M58 98 q0 -6 6 -8 v16z M142 98 q0 -6 -6 -8 v16z" fill="${hc}"/>`) + `<path d="M55 88 C50 40 78 34 104 36 C134 38 152 52 146 86 Q100 78 55 88 Z" fill="${c}"/>
+        <path d="M70 50 Q102 40 136 52" stroke="${shade(c, .14)}" stroke-width="2" fill="none" opacity=".7"/><path d="M100 37 Q98 60 100 80" stroke="${cd}" stroke-width="1.4" fill="none" opacity=".5"/>
+        <path d="M56 86 C80 78 128 78 152 88 C150 96 128 98 100 97 C78 97 60 95 56 86 Z" fill="${cd}"/><path d="M60 90 Q104 84 148 92" stroke="${shade(c, -.38)}" stroke-width="1.4" fill="none" opacity=".5"/>`;
+      if (!look.me) acc += `<path d="M64 112 C66 160 88 168 100 168 C112 168 134 160 136 112 C128 126 116 120 100 122 C84 120 72 126 64 112 Z" fill="${hc}"/><path d="M86 118 q14 -8 28 0 q-14 4 -28 0z" fill="${shade(hc, -.1)}"/>`;
+      break;
+    }
+    case 'bucket': { // Balıkçı şapkası: yumuşak tepe, aşağı eğik geniş kenar
+      const c = look.cap || '#e7d9a8', cd = shade(c, -.15);
+      front = hatSides(look, hc, 90, `<path d="M58 100 q4 -10 12 -8 v14z M142 100 q-4 -10 -12 -8 v14z" fill="${hc}"/>`) + `<path d="M60 86 C58 38 142 38 140 86 Z" fill="${c}"/><path d="M62 74 Q100 66 138 74" stroke="${cd}" stroke-width="5" fill="none"/>
+        ${look.band ? `<path d="M61 76 Q100 68 139 76 L139.5 82 Q100 74 60.5 82 Z" fill="${look.band}"/>` : ''}<path d="M60 82 Q100 72 140 82 L158 96 Q100 88 42 96 Z" fill="${cd}"/><path d="M42 96 Q100 88 158 96" stroke="${shade(c, -.3)}" stroke-width="1.6" fill="none"/>`;
+      break;
+    }
+    case 'bun':
+      back = `<circle cx="100" cy="44" r="18" fill="${hc}"/>`;
+      front = `<path d="M54 104 C46 30 154 30 146 104 C140 82 122 74 100 74 C78 74 60 82 54 104 Z" fill="${hc}"/>`;
+      break;
+    case 'short':
+      front = `<path d="M54 104 C46 32 154 32 146 104 C142 84 128 74 100 76 C72 74 58 84 54 104 Z" fill="${hc}"/><path d="M72 66 q28 -12 58 2" fill="none" stroke="${shade(hc, .25)}" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`;
+      break;
+    case 'messy':
+      front = `<path d="M52 106 C42 30 158 30 148 106 C142 84 126 76 100 78 C74 76 58 84 52 106 Z" fill="${hc}"/>${[[60, 64], [80, 50], [104, 46], [128, 52], [144, 70], [52, 86], [150, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="${hc}"/>`).join('')}`;
+      break;
+    case 'curly':
+      front = `${[[60, 84], [66, 64], [82, 52], [100, 48], [118, 52], [134, 64], [140, 84], [92, 66], [112, 66]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="${hc}"/>`).join('')}<path d="M54 98 q2 -14 10 -18 v20z M146 98 q-2 -14 -10 -18 v20z" fill="${hc}"/>`;
+      break;
+    case 'bob':
+      back = `<path d="M46 104 C38 28 162 28 154 104 L156 150 Q130 158 118 148 L82 148 Q70 158 44 150 Z" fill="${hc}"/>`;
+      front = `<path d="M52 108 C44 30 156 30 148 108 C146 90 138 78 120 76 C100 84 74 82 60 92 C56 96 54 102 52 108 Z" fill="${hc}"/>`;
+      break;
+    case 'helmet': {
+      const hcap = look.cap || '#f2c230';
+      front = `<path d="M50 96 C46 26 154 26 150 96 Z" fill="${hcap}"/><path d="M44 96 h112 q4 0 4 5 v3 h-120 v-3 q0 -5 4 -5z" fill="${shade(hcap, -.2)}"/><path d="M96 34 h8 v60 h-8z" fill="${shade(hcap, .25)}"/>`;
+      break;
+    }
+    case 'police':
+      front = `<path d="M58 94 C56 50 144 50 142 94 Z" fill="#1f2f4a"/><path d="M52 90 C50 60 150 60 148 90 Z" fill="#2a3d5e"/><rect x="58" y="84" width="84" height="10" rx="3" fill="#1a2438"/><path d="M60 94 C80 106 120 106 140 94 Z" fill="#11182a"/><path d="M92 64 l8 -6 l8 6 v8 q-8 5 -16 0z" fill="#d9b44a"/><path d="M60 100 q4 -6 10 -4 v10z M140 100 q-4 -6 -10 -4 v10z" fill="${hc}"/>`;
+      break;
+    case 'neval': {
+      // Omuzlara dökülen gür, parlak bukleler
+      const bk = [[48, 118, 16], [44, 146, 17], [50, 174, 18], [60, 200, 16], [152, 118, 16], [156, 146, 17], [150, 174, 18], [140, 200, 16], [56, 92, 15], [144, 92, 15], [64, 66, 16], [136, 66, 16], [84, 50, 17], [116, 50, 17], [100, 46, 16]];
+      back = `<path d="M50 96 C40 30 160 30 150 96 L158 206 Q100 224 42 206 Z" fill="${hc}"/>` + bk.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join('') +
+        bk.map(([x, y, r]) => `<path d="M${x - r * .5} ${y} a${r * .5} ${r * .5} 0 1 1 ${r * .5} ${r * .5}" fill="none" stroke="${shade(hc, .35)}" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>`).join('');
+      const fr = [[62, 80, 12], [74, 64, 13], [92, 56, 13], [112, 58, 12], [128, 66, 12], [140, 82, 11], [60, 98, 9]];
+      front = `<path d="M54 102 C48 44 152 44 146 102 C140 82 124 70 104 74 C88 76 70 86 54 102 Z" fill="${hc}"/>` + fr.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join('') +
+        fr.map(([x, y, r]) => `<path d="M${x - r * .5} ${y + 1} a${r * .5} ${r * .5} 0 0 1 ${r} 0" fill="none" stroke="${shade(hc, .4)}" stroke-width="2" stroke-linecap="round" opacity=".8"/>`).join('') +
+        `<path d="M70 70 q20 -14 46 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".22"/>`;
+      break;
+    }
+    case 'onat': {
+      const curls = [[60, 86, 10], [64, 68, 11], [76, 54, 12], [92, 44, 13], [110, 42, 13], [127, 49, 12], [139, 63, 11], [143, 81, 9], [84, 64, 10], [101, 58, 11], [118, 62, 10]];
+      front = `<path d="M55 104 C46 40 154 40 145 104 C141 86 128 78 100 78 C72 78 59 86 55 104 Z" fill="${hc}"/>` +
+        curls.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join('') +
+        curls.map(([x, y, r]) => `<path d="M${x - r * .55} ${y + r * .1} a${r * .55} ${r * .55} 0 0 1 ${r * 1.1} 0" fill="none" stroke="${shade(hc, .4)}" stroke-width="2" stroke-linecap="round" opacity=".8"/>`).join('');
+      break;
+    }
+    case 'quiff':
+      front = `<path d="M54 102 C44 44 66 22 102 22 C138 20 160 44 148 100 C142 80 128 72 112 72 C100 62 78 66 68 78 C60 86 56 94 54 102 Z" fill="${hc}"/>
+        <path d="M66 50 C78 18 130 10 148 42 C132 32 106 32 88 50 C80 46 72 46 66 50 Z" fill="${shade(hc, .1)}"/>
+        <path d="M80 38 q26 -16 56 -2" fill="none" stroke="${shade(hc, .35)}" stroke-width="3" stroke-linecap="round"/><path d="M58 96 q2 -10 8 -14" fill="none" stroke="${shade(hc, .2)}" stroke-width="2"/>`;
+      break;
+    case 'afro': {
+      const pts = [[100, 50, 30], [70, 60, 26], [130, 60, 26], [52, 86, 22], [148, 86, 22], [60, 112, 18], [140, 112, 18], [84, 40, 22], [116, 40, 22]];
+      back = pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join('');
+      front = `<path d="M56 96 C56 66 78 62 100 64 C122 62 144 66 144 96 C136 80 118 76 100 78 C82 76 64 80 56 96 Z" fill="${hc}"/>` + [[74, 56], [100, 46], [126, 56], [58, 78], [142, 78]].map(([x, y]) => `<path d="M${x - 6} ${y} a6 6 0 0 1 12 0" stroke="${shade(hc, .3)}" stroke-width="2" fill="none" opacity=".6"/>`).join('');
+      break;
+    }
+    case 'braids':
+      back = `<path d="M50 100 C44 34 156 34 150 100 Z" fill="${hc}"/>` + [56, 144].map(x => [...Array(6)].map((_, i) => `<ellipse cx="${x + (x < 100 ? -2 : 2)}" cy="${120 + i * 15}" rx="${8 - i * .5}" ry="9" fill="${i % 2 ? shade(hc, -.12) : hc}"/>`).join('') + `<rect x="${x - 6}" y="208" width="12" height="6" rx="2" fill="${look.cap || '#d6453d'}"/>`).join('');
+      front = `<path d="M54 104 C46 30 154 30 146 104 C140 84 120 76 100 78 C80 76 60 84 54 104 Z" fill="${hc}"/><path d="M100 46 v32" stroke="${shade(hc, -.2)}" stroke-width="2.4"/>`;
+      break;
+    case 'ponytail':
+      back = `<path d="M138 62 C176 70 172 130 150 160 C160 120 152 90 132 78 Z" fill="${hc}"/><rect x="128" y="58" width="14" height="10" rx="4" fill="${look.cap || '#d6453d'}" transform="rotate(30 135 63)"/>`;
+      front = `<path d="M54 104 C46 32 154 32 146 104 C140 82 126 72 100 72 C74 72 60 82 54 104 Z" fill="${hc}"/><path d="M66 74 q30 -18 66 -4" fill="none" stroke="${shade(hc, .25)}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`;
+      break;
+    case 'pigtails':
+      back = [[44, 96], [156, 96]].map(([x, y]) => `<path d="M${x} ${y} q${x < 100 ? -18 : 18} 20 ${x < 100 ? -6 : 6} 46 q${x < 100 ? 14 : -14} -14 ${x < 100 ? 12 : -12} -44z" fill="${hc}"/><circle cx="${x}" cy="${y}" r="7" fill="${look.cap || '#e4572e'}"/>`).join('');
+      front = `<path d="M54 104 C46 32 154 32 146 104 C138 84 120 76 100 78 C80 76 62 84 54 104 Z" fill="${hc}"/><path d="M100 50 v28" stroke="${shade(hc, -.2)}" stroke-width="2"/><path d="M72 86 q14 -8 26 -4 M102 82 q14 -4 26 4" stroke="${hc}" stroke-width="7" stroke-linecap="round"/>`;
+      break;
+    case 'santa': { // Yılbaşı şapkası: kırmızı kadife, ucu yana düşen, beyaz kürk kenar ve ponpon
+      const sc = look.cap || '#c62f2b', sd = shade(sc, -.22);
+      front = hatSides(look, hc, 92, `<path d="M60 100 q4 -6 10 -2 M140 100 q-4 -6 -10 -2" stroke="${hc}" stroke-width="5" stroke-linecap="round"/>`) + `<path d="M54 86 C52 52 74 30 104 28 C132 27 152 40 162 62 C168 75 170 90 166 102 C160 94 154 88 148 84 L146 86 Z" fill="${sc}"/>
+        <path d="M118 31 C144 38 160 58 165 94" stroke="${sd}" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"/><path d="M70 50 Q90 36 112 36" stroke="${shade(sc, .22)}" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+        <path d="M49 79 Q100 66 151 79 L152 96 Q100 86 48 96 Z" fill="#fbfaf6"/>${[...Array(10)].map((_, i) => `<circle cx="${52 + i * 10.6}" cy="${89 - Math.sin((i + .5) / 10 * Math.PI) * 6}" r="5.6" fill="#fbfaf6"/>`).join('')}
+        <path d="M50 94 Q100 84 150 94" stroke="#e3ddd2" stroke-width="2" fill="none"/>
+        <circle cx="165" cy="106" r="11" fill="#fbfaf6"/><circle cx="161" cy="102" r="3.6" fill="#fff"/><path d="M158 112 q7 4 14 -2" stroke="#e3ddd2" stroke-width="2" fill="none"/>`;
+      break;
+    }
+    case 'beanie': { // Örgü bere: başı saran, kıvrık kenarlı
+      const bc = look.cap || '#2d2d36';
+      front = hatSides(look, hc, 92, `<path d="M60 100 q4 -6 10 -2 M140 100 q-4 -6 -10 -2" stroke="${hc}" stroke-width="5" stroke-linecap="round"/>`) + `<path d="M55 86 C50 30 150 30 145 86 Z" fill="${bc}"/>${[...Array(7)].map((_, i) => `<path d="M${70 + i * 10} ${44 + Math.abs(i - 3) * 4} V82" stroke="${shade(bc, -.12)}" stroke-width="2" opacity=".6"/>`).join('')}
+        <path d="M52 78 Q100 70 148 78 L149 92 Q100 85 51 92 Z" fill="${shade(bc, -.2)}"/>${[...Array(10)].map((_, i) => `<path d="M${57 + i * 9.6} ${79 - Math.sin((i + .5) / 10 * Math.PI) * 3} v11" stroke="${shade(bc, .12)}" stroke-width="2"/>`).join('')}
+        ${look.capBand ? `<path d="M62 62 ${[...Array(15)].map((_, i) => `l5 ${i % 2 ? 5 : -5}`).join(' ')}" fill="none" stroke="${look.capBand}" stroke-width="2.6" stroke-linejoin="round"/>${[[74, 49], [100, 45], [126, 49]].map(([x, y]) => `<path d="M${x} ${y - 4} v8 M${x - 3.5} ${y - 2} l7 4 M${x - 3.5} ${y + 2} l7 -4" stroke="${look.capBand}" stroke-width="1.6" stroke-linecap="round"/>`).join('')}` : ''}
+        ${look.pom === false ? '' : `<circle cx="100" cy="32" r="${look.pomColor ? 11 : 9}" fill="${look.pomColor || shade(bc, .35)}"/><circle cx="97" cy="29" r="3" fill="#fff" opacity=".25"/>`}`;
+      break;
+    }
+    case 'fedora': { // Fötr: yarıklı tepe, kurdele, iki yana inen kenar
+      const c = look.cap || '#4a4038', cd = shade(c, -.22);
+      front = hatSides(look, hc, 88, `<path d="M58 100 q4 -10 10 -12 v14z M142 100 q-4 -10 -10 -12 v14z" fill="${hc}"/>`) + `<path d="M62 84 C60 56 68 42 100 42 C132 42 140 56 138 84 Z" fill="${c}"/><path d="M80 46 Q100 56 120 46" stroke="${cd}" stroke-width="2.4" fill="none"/><path d="M90 46 Q100 60 110 46" fill="${cd}" opacity=".5"/>
+        <path d="M62 74 Q100 68 138 74 L138 84 Q100 78 62 84 Z" fill="${look.band || '#2b211c'}"/><path d="M44 88 Q56 80 100 80 Q144 80 156 88 Q150 96 100 92 Q50 96 44 88 Z" fill="${cd}"/><path d="M48 88 Q100 82 152 88" stroke="${shade(c, .15)}" stroke-width="1.2" fill="none" opacity=".6"/>`;
+      break;
+    }
+    case 'beret': { // Ressam beresi: başa oturan bant, sağa yatık yumuşak tepe
+      const bc = look.cap || '#b8352e';
+      const hair = look.underHair !== undefined ? '' : `<path d="M54 104 C48 54 150 50 146 104 C140 84 124 78 100 80 C76 78 60 86 54 104 Z" fill="${hc}"/>`;
+      front = hair + hatSides(look, hc, 86, '') + `<path d="M57 86 C48 62 66 40 100 38 C138 35 168 48 164 64 C162 74 152 80 141 82 Q100 74 57 86 Z" fill="${bc}"/>
+        <path d="M66 54 Q104 40 150 52" stroke="${shade(bc, .2)}" stroke-width="2" fill="none" opacity=".8"/><path d="M57 86 Q100 74 141 82" stroke="${shade(bc, -.25)}" stroke-width="3.2" fill="none"/>
+        <path d="M100 38 q1 -6 4 -8" stroke="${shade(bc, -.25)}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      break;
+    }
+    case 'chef': // Şef şapkası: başı saran bant, üstte kabarık kubbe
+      front = hatSides(look, hc, 88, `<path d="M58 100 q4 -10 10 -12 v14z M142 100 q-4 -10 -10 -12 v14z" fill="${hc}"/>`) + `${[[68, 48, 17], [100, 34, 22], [132, 48, 17], [84, 42, 18], [116, 42, 18], [100, 54, 22]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fbfaf6"/>`).join('')}
+        <path d="M76 56 q6 -10 14 -8 M110 48 q8 -6 16 0" stroke="#e1ddd2" stroke-width="1.6" fill="none"/>
+        <path d="M58 88 C56 76 58 66 62 62 Q100 54 138 62 C142 66 144 76 142 88 Q100 80 58 88 Z" fill="#fbfaf6" stroke="#e1ddd2" stroke-width="1.5"/><path d="M60 78 Q100 70 140 78" stroke="#e1ddd2" stroke-width="1.4" fill="none"/>`;
+      break;
+    case 'bald':
+      front = `<ellipse cx="84" cy="70" rx="14" ry="7" fill="#fff" opacity=".35"/><path d="M58 104 q0 -10 4 -16 v18z M142 104 q0 -10 -4 -16 v18z" fill="${hc}" opacity=".55"/>`;
+      break;
+    case 'mohawk':
+      front = `<path d="M56 104 C50 50 150 50 144 104 C138 84 122 78 100 78 C78 78 62 84 56 104 Z" fill="${hc}" opacity=".28"/>` + [...Array(7)].map((_, i) => `<path d="M${84 + i * 5} ${74 - Math.sin(i / 6 * Math.PI) * 6} l2.5 -${22 + Math.sin(i / 6 * Math.PI) * 14} l2.5 ${22 + Math.sin(i / 6 * Math.PI) * 14}z" fill="${hc}"/>`).join('');
+      break;
+    case 'fes': { // Kırmızı fes: başa tam oturan kesik koni, siyah püskül
+      const fc = look.cap || '#b3262e';
+      front = hatSides(look, hc, 88, `<path d="M58 104 C54 84 62 78 70 86 L68 100z M142 104 C146 84 138 78 130 86 L132 100z" fill="${hc}"/>`) + `<path d="M60 88 L70 36 Q100 30 130 36 L140 88 Q100 80 60 88 Z" fill="${fc}"/>
+        <path d="M66 52 L64 82 M134 52 L136 82" stroke="${shade(fc, .14)}" stroke-width="3" opacity=".5" stroke-linecap="round"/><path d="M70 36 Q100 30 130 36 Q100 42 70 36 Z" fill="${shade(fc, -.18)}"/>
+        <path d="M60 88 Q100 80 140 88" fill="none" stroke="${shade(fc, -.3)}" stroke-width="3.4"/><path d="M100 35 Q122 38 128 58" fill="none" stroke="#1f1a18" stroke-width="3"/><path d="M124 56 l3 24 l7 -1 l-3 -23z" fill="#1f1a18"/><path d="M126 58 l1 20 M129 58 l1 20" stroke="#4a4038" stroke-width=".9"/>`;
+      break;
+    }
+    case 'kalpak': { // Kuzu postu kalpak: başa oturan uzun silindir, kıvırcık doku, koyu tepe
+      const kc = look.cap || '#5a504a', kd = shade(kc, -.25), kl = shade(kc, .28);
+      const curls = [];
+      for (let r = 0; r < 5; r++) for (let i = 0; i < 9; i++) { const y = 46 + r * 9, x = 64 + i * 9 + (r % 2) * 4.5; if (x < 140) curls.push(`<path d="M${x - 3.5} ${y} a3.5 3.5 0 1 1 7 0" stroke="${kl}" stroke-width="1.6" fill="none" opacity=".75"/>`); }
+      front = hatSides(look, hc, 88, `<path d="M58 104 q0 -10 6 -14 v16z M142 104 q0 -10 -6 -14 v16z" fill="${hc}"/>`) + `<path d="M58 88 L62 42 Q100 34 138 42 L142 88 Q100 82 58 88 Z" fill="${kc}"/>${curls.join('')}
+        <ellipse cx="100" cy="41" rx="38" ry="7" fill="${kd}"/><path d="M58 88 Q100 82 142 88" stroke="${kd}" stroke-width="3" fill="none"/>`;
+      break;
+    }
+    case 'slick':
+      front = `<path d="M54 100 C46 28 156 26 148 98 C140 72 118 64 96 66 C80 68 64 78 54 100 Z" fill="${hc}"/><path d="M76 70 q24 -14 56 2" fill="none" stroke="${shade(hc, .3)}" stroke-width="3" stroke-linecap="round"/>`;
+      break;
+  }
+  if (look.underHair && !back) back = {
+    long: `<path d="M54 90 C44 112 44 170 44 196 Q100 214 156 196 C156 170 156 112 146 90 Z" fill="${hc}"/>`,
+    braids: `` + [56, 144].map(x => [...Array(6)].map((_, i) => `<ellipse cx="${x + (x < 100 ? -2 : 2)}" cy="${120 + i * 15}" rx="${8 - i * .5}" ry="9" fill="${i % 2 ? shade(hc, -.12) : hc}"/>`).join('') + `<rect x="${x - 6}" y="208" width="12" height="6" rx="2" fill="${look.ribbon || '#d6453d'}"/>`).join(''),
+    bob: `<path d="M52 90 C42 112 42 140 44 150 Q70 158 82 148 L118 148 Q130 158 156 150 C158 140 158 112 148 90 Z" fill="${hc}"/>`,
+    ponytail: `<path d="M138 62 C176 70 172 130 150 160 C160 120 152 90 132 78 Z" fill="${hc}"/>`,
+    curly: [[50, 96, 12], [46, 112, 12], [50, 128, 11], [60, 140, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/><circle cx="${200 - x}" cy="${y}" r="${r}" fill="${hc}"/>`).join(''),
+    afro: [[46, 90, 17], [40, 108, 17], [42, 126, 16], [52, 142, 14], [66, 150, 11]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/><circle cx="${200 - x}" cy="${y}" r="${r}" fill="${hc}"/>`).join(''),
+  }[look.underHair] || '';
+  if (look.glam) acc += `<path d="M77 100 l-5 -3 M79 98 l-3 -4 M123 100 l5 -3 M121 98 l3 -4" stroke="#2a1a14" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="55" cy="124" r="5.5" fill="none" stroke="#e8c36a" stroke-width="2.4"/><circle cx="145" cy="124" r="5.5" fill="none" stroke="#e8c36a" stroke-width="2.4"/><ellipse cx="74" cy="121" rx="9" ry="5.5" fill="#f4a0a8" opacity=".45"/><ellipse cx="126" cy="121" rx="9" ry="5.5" fill="#f4a0a8" opacity=".45"/><circle cx="82.6" cy="105" r="1" fill="#fff" opacity=".9"/><circle cx="114.6" cy="105" r="1" fill="#fff" opacity=".9"/>`;
+  if (look.stubble) acc += `<path d="M62 110 C64 152 86 164 100 164 C114 164 136 152 138 110 C132 128 118 130 100 132 C82 130 68 128 62 110 Z" fill="${hc}" opacity=".11"/><path d="M84 132 q16 6 32 0" fill="none" stroke="${hc}" stroke-width="4" opacity=".12"/>`;
+  if (look.beard) acc += `<path d="M62 112 C64 156 86 166 100 166 C114 166 136 156 138 112 C130 128 116 124 100 126 C84 124 70 128 62 112 Z" fill="${hc}"/><path d="M86 120 q14 -8 28 0 q-14 4 -28 0z" fill="${shade(hc, -.1)}"/>`;
+  if (look.mustache && look.hair !== 'baldm') acc += `<path d="M86 117 q7 -5 14 0 q7 -5 14 0 q-6 6 -14 2 q-8 4 -14 -2z" fill="${hc}"/>`;
+  if (look.bigMustache) acc += `<path d="M80 118 q10 -8 20 -2 q10 -6 20 2 q8 4 14 -4 q-2 12 -14 12 q-10 0 -20 -4 q-10 4 -20 4 q-12 0 -14 -12 q6 8 14 4z" fill="${look.bigMustache === true ? hc : look.bigMustache}"/>`;
+  if (look.freckles) acc += [[72, 112], [78, 116], [68, 118], [122, 116], [128, 112], [132, 118]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#b5764a" opacity=".6"/>`).join('');
+  if (look.wrinkles) acc += `<path d="M82 76 q18 -4 36 0 M86 82 q14 -3 28 0" fill="none" stroke="${skd}" stroke-width="2" stroke-linecap="round"/><path d="M66 102 l-6 -2 M134 102 l6 -2" stroke="${skd}" stroke-width="2" stroke-linecap="round"/>`;
+  if (look.earrings) { const c = look.earrings, st = look.earStyle, G0 = '#e8c467';
+    const one = x => st === 'hoop' ? `<circle cx="${x}" cy="126" r="5.6" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="${x}" cy="120.5" r="1.6" fill="${c}"/>`
+      : st === 'drop' ? `<circle cx="${x}" cy="121" r="2" fill="${G0}"/><path d="M${x} 123 q-4.4 6 0 10.5 q4.4 -4.5 0 -10.5z" fill="${c}"/><circle cx="${x - 1}" cy="128" r=".9" fill="#fff" opacity=".7"/>`
+      : st === 'pearl' ? `<circle cx="${x}" cy="122.5" r="4.4" fill="#f7f3ea" stroke="#d9cfbd" stroke-width="1"/><circle cx="${x - 1.4}" cy="121.2" r="1.3" fill="#fff"/>`
+      : st === 'nazar' ? `<path d="M${x} 120 v2" stroke="${G0}" stroke-width="1.4"/><circle cx="${x}" cy="126.5" r="4.8" fill="#2f6fd6"/><circle cx="${x}" cy="126.5" r="3.2" fill="#fff"/><circle cx="${x}" cy="126.5" r="2" fill="#8fc0ee"/><circle cx="${x}" cy="126.5" r="1" fill="#1b2a44"/>`
+      : st === 'crescent' ? `<circle cx="${x}" cy="120.5" r="1.4" fill="${c}"/><path d="M${x + 2.5} 122.5 a5.2 5.2 0 1 0 1.2 9.6 a4.1 4.1 0 1 1 -1.2 -9.6z" fill="${c}"/>`
+      : st === 'gem' ? `<path d="M${x} 118.5 l3.6 4 l-3.6 4.5 l-3.6 -4.5z" fill="#cfe9ff" stroke="#6fa8dc" stroke-width="1"/><path d="M${x - 3.6} 122.5 h7.2 M${x} 118.5 v9" stroke="#8fc0ee" stroke-width=".6"/><path d="M${x + 4} 116.5 v3 M${x + 2.5} 118 h3" stroke="#fff" stroke-width="1" stroke-linecap="round"/>`
+      : st === 'snow' ? `<circle cx="${x}" cy="120.5" r="1.3" fill="${c}"/><g stroke="${c}" stroke-width="1.6" stroke-linecap="round"><path d="M${x} 122 v10 M${x - 4.3} 124.5 l8.6 5 M${x - 4.3} 129.5 l8.6 -5"/><path d="M${x - 1.6} 123.2 l1.6 1.4 l1.6 -1.4 M${x - 1.6} 130.8 l1.6 -1.4 l1.6 1.4" stroke-width="1"/></g><circle cx="${x}" cy="127" r="1.4" fill="#fff"/>`
+      : st === 'bauble' ? `<path d="M${x} 119.5 v2.4" stroke="${G0}" stroke-width="1.3"/><rect x="${x - 2.2}" y="121.6" width="4.4" height="2.6" rx=".8" fill="${G0}"/><circle cx="${x}" cy="128.6" r="4.8" fill="${c}"/><path d="M${x - 4.4} 128 q4.4 2.4 8.8 0" stroke="${G0}" stroke-width="1.1" fill="none"/><circle cx="${x - 1.7}" cy="126.6" r="1.3" fill="#fff" opacity=".7"/>`
+      : st === 'tassel' ? `<circle cx="${x}" cy="121" r="2" fill="${G0}"/><path d="M${x - 3} 124 h6 l1 10 h-8z" fill="${c}"/><path d="M${x - 2} 126 v8 M${x} 126 v8 M${x + 2} 126 v8" stroke="${shade(c, -.2)}" stroke-width=".7"/>`
+      : `<circle cx="${x}" cy="122" r="4" fill="${c}"/><circle cx="${x - 1.2}" cy="120.8" r="1.1" fill="#fff" opacity=".6"/>`;
+    acc += one(55) + one(145); }
+  if (look.headband) acc += `<path d="M56 88 Q100 70 144 88" fill="none" stroke="${look.headband}" stroke-width="7" stroke-linecap="round"/>`;
+  if (look.glasses) { const gc = typeof look.glasses === 'string' ? look.glasses : '#3a2a22', gs = look.glassStyle, ln = look.lens;
+    const lensF = ln ? `fill="${ln}" fill-opacity="${look.lensOp || .9}"` : 'fill="none"';
+    if (gs === 'square') acc += `<g stroke="${gc}" stroke-width="3.2" stroke-linejoin="round"><rect x="71" y="94" width="25" height="18" rx="4" ${lensF}/><rect x="104" y="94" width="25" height="18" rx="4" ${lensF}/><path d="M96 100 q4 -3 8 0 M71 98 l-12 -2 M129 98 l12 -2" fill="none"/></g>`;
+    else if (gs === 'cat') acc += `<g stroke="${gc}" stroke-width="2.8" stroke-linejoin="round" ${lensF}><path d="M70 93 Q84 95 96 96 Q97 112 85 112 Q72 112 70 93 Z"/><path d="M130 93 Q116 95 104 96 Q103 112 115 112 Q128 112 130 93 Z"/></g><path d="M96 99 q4 -3 8 0 M70 94 l-11 -2 M130 94 l11 -2" stroke="${gc}" stroke-width="2.6" fill="none"/><path d="M70 93 l-3 -4 M130 93 l3 -4" stroke="${gc}" stroke-width="2.4" stroke-linecap="round"/>`;
+    else if (gs === 'star') { const star = (cx, cy, R, r) => 'M' + [...Array(10)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; return `${(cx + Math.cos(a) * q).toFixed(1)} ${(cy + Math.sin(a) * q).toFixed(1)}`; }).join(' L') + ' Z';
+      acc += `<g stroke="${gc}" stroke-width="2.6" stroke-linejoin="round" ${lensF}><path d="${star(84, 104, 15.5, 7.6)}"/><path d="${star(116, 104, 15.5, 7.6)}"/></g><path d="M97 101 q3 -3 6 0 M70 100 l-11 -3 M130 100 l11 -3" stroke="${gc}" stroke-width="2.4" fill="none"/><path d="M66 86 v5 M63.5 88.5 h5 M136 84 v4 M134 86 h4" stroke="#fff3c4" stroke-width="1.4" stroke-linecap="round"/>`; }
+    else if (gs === 'half') acc += `<g fill="none" stroke="${gc}" stroke-linecap="round"><path d="M72 101 H96 M104 101 H128" stroke-width="3.4"/><path d="M73 102 Q74 112 84 112 Q95 112 95 102 M105 102 Q106 112 116 112 Q127 112 127 102" stroke-width="1.6"/><path d="M96 102 q4 -2 8 0 M72 101 l-13 -3 M128 101 l13 -3" stroke-width="2.2"/></g>`;
+    else if (gs === 'aviator') acc += `<g stroke="${gc}" stroke-width="2.2" stroke-linejoin="round"><path d="M71 96 H96 Q97 113 86 114 Q72 115 71 96 Z" fill="${ln || '#2a3442'}" fill-opacity=".92"/><path d="M104 96 H129 Q128 115 114 114 Q103 113 104 96 Z" fill="${ln || '#2a3442'}" fill-opacity=".92"/><path d="M93 95 Q100 92 107 95 M71 96 l-12 -2 M129 96 l12 -2" fill="none"/></g><path d="M76 100 l6 6 M108 100 l6 6" stroke="#fff" stroke-width="1.8" opacity=".45" stroke-linecap="round"/>`;
+    else acc += `<g stroke="${gc}" stroke-width="2.6" ${lensF}><circle cx="84" cy="103" r="11"/><circle cx="116" cy="103" r="11"/><path d="M95 103 h10 M73 101 l-14 -3 M127 101 l14 -3" fill="none"/></g>${ln ? '<path d="M78 98 l5 5 M110 98 l5 5" stroke="#fff" stroke-width="1.8" opacity=".45" stroke-linecap="round"/>' : ''}`;
+  }
+  if (look.shades) acc += `<path d="M70 96 h26 q2 16 -12 16 q-14 0 -14 -16z M104 96 h26 q0 16 -14 16 q-14 0 -12 -16z" fill="#1f2230"/><path d="M96 99 h8" stroke="#1f2230" stroke-width="3"/><path d="M76 100 l6 6" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>`;
+  const head = `<ellipse cx="56" cy="108" rx="7" ry="10" fill="${skd}"/><ellipse cx="144" cy="108" rx="7" ry="10" fill="${skd}"/>
+    <ellipse cx="100" cy="104" rx="44" ry="48" fill="${sk}"/>
+    <path d="M99 106 q-5 9 1 12" fill="none" stroke="${skd}" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="74" cy="120" rx="8" ry="5" fill="#f08c8c" opacity="${mood === 'laugh' || mood === 'happy' ? .5 : .25}"/><ellipse cx="126" cy="120" rx="8" ry="5" fill="#f08c8c" opacity="${mood === 'laugh' || mood === 'happy' ? .5 : .25}"/>`;
+  const browCol = look.hair === 'scarf' ? '#5a4136' : shade(hc, -.1);
+  return `<svg viewBox="${vb}" class="person"><g transform="translate(${100 - 100 * s} ${ty}) scale(${s})">
+    ${back}${body}${neck}${head}${eyes(mood, look)}${look.shades ? '' : brows(mood, browCol, look.brow)}${front}${acc}<g class="mouth">${look.glam ? glamMouth(mood) : mouthPath(mood)}</g><g class="mouth-talk">${look.glam ? glamMouth('talk') : mouthPath('talk')}</g></g></svg>`;
+}
+
+// Elin çizimi (Maraş şovu)
+
+let ART_STYLE = { cone: 'klasik', cup: 'pembe', tip: 'kavanoz' };
+const SAUCE_C = { cikSos: '#4a2516', cilekSos: '#d8344f', karamelSos: '#c97a1e' };
+function containerSVG(type, id, dip) {
+  if (type === 'kulah') {
+    // Kazana batırılmış külahın kenarı çikolatalı
+    const st = dip ? 'kakaolu' : 'klasik', base = st === 'renkli' ? '#f2a6b9' : '#e3a65e', line = st === 'renkli' ? '#d97f98' : '#c98a45', rim = st === 'renkli' ? '#e58aa3' : '#d9944a';
+    return `<defs><clipPath id="${id}"><path d="M44 150 L116 150 L80 228 Z"/></clipPath></defs>
+      <path d="M44 150 L116 150 L80 228 Z" fill="${base}"/>
+      <g clip-path="url(#${id})" stroke="${line}" stroke-width="2.4">${[...Array(9)].map((_, i) => `<line x1="${20 + i * 16}" y1="140" x2="${-40 + i * 16}" y2="232"/><line x1="${-20 + i * 16}" y1="140" x2="${40 + i * 16}" y2="232"/>`).join('')}</g>
+      ${st === 'kakaolu' ? `<path d="M44 150 L116 150 L106 172 q-6 6 -10 0 q-5 8 -10 0 q-6 8 -12 0 q-5 6 -10 0 q-6 7 -10 0z" fill="#5a2e1a"/><path d="M52 156 q14 -4 28 0" stroke="#fff" stroke-width="2" opacity=".3" fill="none"/>` : ''}
+      <path d="M80 228 L116 150 L104 150 Z" fill="#000" opacity=".08"/>
+      <rect x="38" y="143" width="84" height="14" rx="7" fill="${st === 'kakaolu' ? '#4a2516' : rim}"/>
+      <rect x="44" y="145" width="40" height="4" rx="2" fill="#fff" opacity=".3"/>`;
+  }
+  if (type === 'kase') {
+    const st = ART_STYLE.cup;
+    const pat = st === 'mavi'
+      ? [...Array(30)].map((_, i) => `<circle cx="${36 + (i % 6) * 17 + (Math.floor(i / 6) % 2) * 8}" cy="${158 + Math.floor(i / 6) * 13}" r="3.6" fill="#7fb2e5"/>`).join('')
+      : st === 'altin' ? `<rect x="30" y="196" width="100" height="5" fill="#d9b44a"/><rect x="30" y="160" width="100" height="3" fill="#d9b44a"/>`
+      : st === 'cini' ? `<rect x="30" y="160" width="100" height="3" fill="#2f6fb0"/><rect x="30" y="205" width="100" height="3" fill="#2f6fb0"/>` + [0, 1, 2, 3].map(i => { const x = 44 + i * 24, y = 184;
+          return `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#2f6fb0" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="3" fill="#d6453d"/><path d="M${x} ${y - 14} v5 M${x} ${y + 9} v5 M${x - 14} ${y} h5 M${x + 9} ${y} h5" stroke="#2f8a6a" stroke-width="2.2" stroke-linecap="round"/>`; }).join('')
+      : st === 'lale' ? `<rect x="30" y="148" width="100" height="80" fill="#1f2d55"/><rect x="30" y="161" width="100" height="2" fill="#e8c467"/><rect x="30" y="207" width="100" height="2" fill="#e8c467"/>` + [0, 1, 2, 3].map(i => { const x = 46 + i * 22;
+          return `<path d="M${x} 200 v-10" stroke="#c9a24a" stroke-width="1.6"/><path d="M${x - 7} 178 q1 11 7 11 q6 0 7 -11 q-3 3 -4 5 q-1 -7 -3 -10 q-2 3 -3 10 q-1 -2 -4 -5z" fill="#e8c467"/>`; }).join('')
+      : st === 'gokkusagi' ? ['#e4572e', '#f2b544', '#f7e15a', '#5cb85c', '#3fa7d6', '#5b5bd6', '#b05bd6'].map((c, i) => `<rect x="${30 + i * 14.3}" y="148" width="14.3" height="80" fill="${c}"/>`).join('') + `<rect x="30" y="148" width="100" height="80" fill="#fff" opacity=".18"/>`
+      : st === 'kar' ? `<rect x="30" y="148" width="100" height="80" fill="#dff0fa"/>` + [[48, 172, 7], [78, 184, 9], [108, 170, 6], [62, 202, 5], [98, 204, 6]].map(([x, y, r]) => `<g stroke="#fff" stroke-width="2" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M${x} ${y - r} v${r * 2}" transform="rotate(${a} ${x} ${y})"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="1.8" fill="#9fd0ec"/>`).join('')
+      : st === 'karpuz' ? `<rect x="30" y="148" width="100" height="80" fill="#e8495a"/><rect x="30" y="200" width="100" height="10" fill="#fff5ea"/><rect x="30" y="208" width="100" height="22" fill="#3f9a52"/><rect x="30" y="212" width="100" height="3" fill="#2d7a3e"/>` + [[46, 172], [62, 184], [80, 170], [98, 186], [114, 174], [72, 196], [104, 196]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2" ry="3.2" fill="#2a1a14"/>`).join('')
+      : [...Array(7)].map((_, i) => `<rect x="${30 + i * 16}" y="148" width="8" height="80" fill="#f0a3b5" transform="skewX(${(i - 3) * 1.5})"/>`).join('');
+    return `<defs><clipPath id="${id}"><path d="M36 152 L124 152 L114 214 Q80 224 46 214 Z"/></clipPath>
+      <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".06"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
+      <path d="M36 152 L124 152 L114 214 Q80 224 46 214 Z" fill="${st === 'altin' ? '#fbf3e0' : st === 'lale' ? '#1f2d55' : '#fffaf2'}"/>
+      <g clip-path="url(#${id})">${pat}<rect x="30" y="148" width="100" height="80" fill="url(#${id}g)"/></g>
+      <rect x="31" y="145" width="98" height="12" rx="6" fill="${st === 'altin' || st === 'lale' ? '#e8c867' : st === 'karpuz' ? '#3f9a52' : st === 'cini' ? '#2f6fb0' : st === 'kar' ? '#9fd0ec' : st === 'gokkusagi' ? '#fff' : '#fffaf2'}" stroke="#ead9c2" stroke-width="1.5"/>`;
+  }
+  // Waffle: kâğıt tabakta düz Belçika waffle
+  return `<defs><clipPath id="${id}"><rect x="30" y="160" width="100" height="44" rx="14"/></clipPath></defs>
+    <path d="M22 196 L138 196 L128 222 L32 222 Z" fill="#fffaf2" stroke="#e6d6bd" stroke-width="1.5"/><path d="M30 204 h100" stroke="#e6d6bd" stroke-width="1.2"/>
+    <rect x="30" y="160" width="100" height="44" rx="14" fill="#e3a65e"/>
+    <g clip-path="url(#${id})">${[...Array(8)].map((_, i) => `<rect x="${33 + i * 12.5}" y="163" width="9" height="38" rx="2" fill="#c98a45" opacity=".55"/>`).join('')}
+      ${[...Array(4)].map((_, i) => `<rect x="30" y="${166 + i * 10}" width="100" height="3" fill="#f0bd75"/>`).join('')}</g>
+    <rect x="30" y="160" width="100" height="44" rx="14" fill="none" stroke="#c98a45" stroke-width="2.5"/>
+    <path d="M40 166 q30 -6 60 0" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>`;
+}
+function containerIcon(type) {
+  const id = uid('ci');
+  return `<svg viewBox="${type === 'waffle' ? '18 150 124 76' : '22 128 116 104'}">${containerSVG(type, id)}</svg>`;
+}
+
+// ---------- Meyveler ----------
+const FRUIT_SLOTS = [[42, 170], [118, 172], [58, 188], [102, 190], [80, 176], [64, 164], [96, 164], [80, 196]];
+// Meyve dilimleri: waffle üstünde iri ve net görünsün
+function fruitPiece(f, x, y, j, k = 1) {
+  const g = inner => `<g transform="translate(${x} ${y}) scale(${k}) rotate(${(j * 37) % 60 - 30})">${inner}</g>`;
+  const sh = `<ellipse cx="1" cy="5.5" rx="7" ry="2.2" fill="#000" opacity=".12"/>`;
+  if (f === 'muz') return g(`${sh}<circle r="7" fill="#f3dc8a"/><circle r="5.8" fill="#fbefc2"/><circle r="2.4" fill="#f1dd96"/>
+    ${[0, 1, 2, 3, 4].map(q => `<circle cx="${(Math.cos(q * 1.257) * 1.9).toFixed(2)}" cy="${(Math.sin(q * 1.257) * 1.9).toFixed(2)}" r=".55" fill="#7a5a22"/>`).join('')}
+    <path d="M-4.5 -3 q2 -2.5 5 -2.8" stroke="#fff" stroke-width="1.1" fill="none" opacity=".7" stroke-linecap="round"/>`);
+  if (f === 'cilekM') return g(`${sh}<path d="M0 8 C-9 2 -8.5 -6 -4 -6.5 C-2 -6.8 -.6 -5.6 0 -4.6 C.6 -5.6 2 -6.8 4 -6.5 C8.5 -6 9 2 0 8Z" fill="#e23b4a"/>
+    <path d="M0 6 C-5 2 -5 -3 -2.4 -3.6" stroke="#ff8a8f" stroke-width="1.2" fill="none" opacity=".7"/>
+    ${[[-3, -1], [2.6, -1.6], [-1, 2.5], [3, 2], [0, -2.6], [-4, 2.6]].map(([dx, dy]) => `<ellipse cx="${dx}" cy="${dy}" rx=".55" ry=".8" fill="#ffe28a"/>`).join('')}
+    <path d="M-4.6 -6 q2.2 -3.4 4.6 -1.2 q2.4 -2.2 4.6 1.2 q-2.4 -.6 -4.6 .6 q-2.2 -1.2 -4.6 -.6z" fill="#4f9a3e"/>`);
+  if (f === 'kivi') return g(`${sh}<circle r="7.4" fill="#8a6a3a"/><circle r="6.6" fill="#86b83e"/><circle r="4.6" fill="#a6cf55"/>
+    ${[...Array(12)].map((_, q) => `<path d="M${(Math.cos(q * .5236) * 1.9).toFixed(2)} ${(Math.sin(q * .5236) * 1.9).toFixed(2)} L${(Math.cos(q * .5236) * 5.6).toFixed(2)} ${(Math.sin(q * .5236) * 5.6).toFixed(2)}" stroke="#c8e486" stroke-width=".6" opacity=".7"/>`).join('')}
+    ${[...Array(10)].map((_, q) => `<ellipse cx="${(Math.cos(q * .628) * 3.1).toFixed(2)}" cy="${(Math.sin(q * .628) * 3.1).toFixed(2)}" rx=".5" ry=".85" fill="#1d1a12" transform="rotate(${q * 36} ${(Math.cos(q * .628) * 3.1).toFixed(2)} ${(Math.sin(q * .628) * 3.1).toFixed(2)})"/>`).join('')}
+    <ellipse rx="1.8" ry="1.3" fill="#f4f2cf"/>`);
+  return g(`${sh}${[[0, 0], [5.4, 1.6], [-4.6, 2.4], [1.6, -4.6], [-2.6, -3]].map(([dx, dy]) => `<circle cx="${dx}" cy="${dy}" r="3.6" fill="#33427f"/><circle cx="${dx}" cy="${dy}" r="3.6" fill="#8fa0d8" opacity=".25"/>
+    <path d="M${dx - .9} ${dy - 2.6} l.9 .9 l.9 -.9" stroke="#1d2650" stroke-width=".7" fill="none"/><circle cx="${dx - 1.3}" cy="${dy - .6}" r=".9" fill="#c6d1f2" opacity=".8"/>`).join('')}`);
+}
+// Kuşbakışı meyve (sos çizim ekranı için)
+function fruitTopSVG(f, x, y, r) { return `<g transform="translate(${x} ${y}) scale(${(r / 7).toFixed(4)})">${fruitPiece(f, 0, 0, 0, 1).replace(/<ellipse cx="1" cy="5.5"[^>]*\/>/, '')}</g>`; }
+function fruitsSVG(list, hasScoop) {
+  let out = '', slot = 0;
+  list.forEach((f, fi) => {
+    const n = 3;
+    for (let k = 0; k < n; k++) {
+      let p = FRUIT_SLOTS[(slot++) % FRUIT_SLOTS.length];
+      if (hasScoop && Math.abs(p[0] - 80) < 20) p = FRUIT_SLOTS[(slot++) % FRUIT_SLOTS.length];
+      out += fruitPiece(f, p[0], p[1], fi * 3 + k, 1.45);
+    }
+  });
+  return out;
+}
+function fruitBowlSVG(f) {
+  const pieces = [[18, 14], [30, 12], [24, 8], [36, 16], [14, 18]].map(([x, y], j) => fruitPiece(f, x, y, j)).join('');
+  return `<svg viewBox="0 0 50 40"><ellipse cx="25" cy="34" rx="18" ry="3" fill="#000" opacity=".12"/>${pieces}<path d="M4 16 h42 q-2 18 -21 18 q-19 0 -21 -18z" fill="#f4f1ea" stroke="#d9d2c4" stroke-width="1.2"/><path d="M8 20 h34" stroke="#7fb2e5" stroke-width="2.4"/></svg>`;
+}
+
+// ---------- Süslemeler (sos ve serpme) ----------
+const WAFFLE_POS = [[80, 150], [76, 112], [83, 76]];
+function toppingSVG(t, n, cont, v = 0) {
+  const W = cont === 'waffle';
+  let x, y;
+  if (n > 0) [x, y] = (W ? WAFFLE_POS : SCOOP_POS)[n - 1];
+  else if (W) { x = 80; y = 180; }
+  else return '';
+  if (t === 'pamuk') return cottonTopSVG(x, n === 0 ? y - 4 : y - 30);
+  if (TOPPINGS[t] && TOPPINGS[t].type === 'sauce') {
+    const c = SAUCE_C[t];
+    // Birden fazla sos: her biri farklı yerde ve desende, hepsi görünsün
+    if (n === 0) { const dy = v * 9;
+      return v % 2 ? `<path d="M40 ${172 + dy} l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<path d="M38 ${176 + dy} q10 -8 20 0 t20 0 t20 0 t20 0 M44 ${190 + dy} q10 -6 18 0 t18 0 t18 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`; }
+    if (v === 1) return `<path d="M${x - 26} ${y + 2} l9 -9 l9 9 l9 -9 l9 9 l9 -9" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M${x - 17} ${y - 5} v8 M${x + 10} ${y - 5} v11" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/><circle cx="${x + 10}" cy="${y + 7}" r="3" fill="${c}"/>
+      <path d="M${x - 24} ${y} l6 -6" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>`;
+    if (v >= 2) return `<path d="M${x - 20} ${y - 22} q10 -6 20 0 t20 0" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="${x - 10}" cy="${y - 17}" r="2.6" fill="${c}"/><circle cx="${x + 12}" cy="${y - 16}" r="2.6" fill="${c}"/>`;
+    return `<path d="M${x - 27} ${y - 12} q8 -14 17 -6 q7 7 14 -4 q8 -10 16 0 q6 6 7 10" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M${x - 22} ${y - 9} v9 M${x + 4} ${y - 13} v13 M${x + 24} ${y - 6} v7" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${x + 4}" cy="${y + 1}" r="3.4" fill="${c}"/>
+      <path d="M${x - 16} ${y - 15} q5 -4 9 -2" stroke="#fff" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>`;
+  }
+  const pts = [];
+  if (n === 0) [[44, 170], [60, 182], [76, 168], [92, 186], [108, 172], [118, 190], [52, 196], [100, 196]].forEach(([px, py], j) => pts.push([px, py, j]));
+  for (let k = 0; k < n; k++) {
+    const [sx, sy] = (W ? WAFFLE_POS : SCOOP_POS)[k];
+    [[-16, -16], [6, -24], [20, -8], [-4, -6], [-22, 2], [14, 6], [0, 14], [-12, 12]].forEach(([dx, dy], j) => { if (k === n - 1 || j % 2 === 0) pts.push([sx + dx, sy + dy, j]); });
+  }
+  if (t === 'fistikP') return pts.map(([px, py, j]) => `<rect x="${px - 3.5}" y="${py - 2.5}" width="7" height="5" rx="1.6" fill="${j % 2 ? '#7fae4a' : '#97c35c'}" stroke="#5d8a33" stroke-width=".8" transform="rotate(${j * 41} ${px} ${py})"/>`).join('');
+  if (t === 'hindistan') return pts.map(([px, py, j]) => `<line x1="${px - 3}" y1="${py}" x2="${px + 3}" y2="${py}" stroke="#fffdf7" stroke-width="2.6" stroke-linecap="round" transform="rotate(${j * 53} ${px} ${py})"/>`).join('');
+  if (t === 'seker') { const cols = ['#e4572e', '#3fa7d6', '#f2b544', '#8fb36a', '#c86bd6']; return pts.map(([px, py, j]) => `<rect x="${px - 3.2}" y="${py - 1.2}" width="6.4" height="2.4" rx="1.2" fill="${cols[j % 5]}" transform="rotate(${j * 47} ${px} ${py})"/>`).join(''); }
+  return '';
+}
+function iceCreamSVG(made, opts = {}) {
+  const id = uid('ic');
+  if (!made.c) {
+    return `<svg viewBox="0 0 160 232" class="ic-svg"><g opacity=".9"><path d="M44 150 L116 150 L80 228 Z" fill="none" stroke="#dccbb2" stroke-width="2.5" stroke-dasharray="6 6" stroke-linejoin="round"/>
+      <circle cx="80" cy="118" r="30" fill="none" stroke="#dccbb2" stroke-width="2.5" stroke-dasharray="6 6"/></g></svg>`;
+  }
+  if (made.c === 'pamuk') return cottonStickSVG(made.cotton);
+  if (made.c === 'sicak') return cocoaCupSVG(made.fill == null ? 1 : made.fill);
+  const gid = uid('sg'), W = made.c === 'waffle', P = W ? WAFFLE_POS : SCOOP_POS;
+  const scoops = made.s.map((f, i) => scoopSVG(P[i][0], P[i][1] + (made.c === 'kase' ? 2 : 0), f, opts.animLast && i === made.s.length - 1, gid)).join('');
+  const fruits = W && made.f && made.f.length ? fruitsSVG(made.f, made.s.length > 0) : '';
+  let sv = 0;
+  const tops = (made.s.length || W) ? made.t.map(t => toppingSVG(t, made.s.length, made.c, TOPPINGS[t] && TOPPINGS[t].type === 'sauce' ? sv++ : 0)).join('') : '';
+  return `<svg viewBox="0 0 160 232" class="ic-svg"><defs><radialGradient id="${gid}" cx=".38" cy=".32" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient></defs><ellipse cx="80" cy="226" rx="34" ry="5" fill="#000" opacity=".08"/>${containerSVG(made.c, id, made.dip)}${fruits}${scoops}${tops}</svg>`;
+}
+
+// ---------- Şişe, serpme kutusu ----------
+
+// Hayran karakter tarifi (form, Hediye Paneli ve oyun aynı kuralları kullanır)
+// Kayıt alanları: name, skin, hair, hairColor, shirt, outfit, brow, freckles, lash, beard, hat, hatColor,
+//   glasses, glassStyle, glassColor, earrings, earStyle, neck, neckColor, headband, fav{c,s,t,f}
+const FANX = {
+  HAIR: ['short', 'slick', 'quiff', 'messy', 'mohawk', 'curly', 'afro', 'long', 'bob', 'bun', 'ponytail', 'pigtails', 'braids', 'bald', 'baldm'],
+  HAT: ['cap', 'beanie', 'bucket', 'fedora', 'beret', 'flatcap', 'fes'],
+  WEAR: ['tee', 'hoodie', 'jacket', 'sweater', 'blouse', 'dress', 'polo', 'sport', 'cardigan', 'overalls', 'coat', 'suit', 'vest', 'apron', 'tourist'],
+  BROW: ['thick', 'thin', 'arch'],
+  BEARD: ['stubble', 'mustache', 'bigMustache', 'beard', 'full'],
+  GLASS: ['round', 'square', 'cat', 'half', 'aviator', 'star', 'shades'],
+  EAR: ['hoop', 'drop', 'pearl', 'nazar', 'gem'],
+  NECK: ['bowtie', 'tie', 'neckScarf', 'knitScarf', 'chain', 'nazarNeck', 'pearls', 'headphones'],
+  NECK_COLOR: ['bowtie', 'tie', 'neckScarf', 'knitScarf'],
+};
+FANX.hex = (c, d) => /^#[0-9a-fA-F]{6}$/.test(String(c || '')) ? c : d;
+// Eski kayıtlarda saç alanında şapka olabilir (ör. "cap"): onu da tanır
+FANX.look = f => {
+  const H = FANX.hex, has = (L, v) => L.includes(v);
+  let hair = f.hair, hat = has(FANX.HAT, f.hat) ? f.hat : '';
+  if (!hat && has(FANX.HAT, hair)) { hat = hair; hair = 'short'; }
+  if (!has(FANX.HAIR, hair)) hair = 'short';
+  const shirt = H(f.shirt, '#5b8fd6');
+  const L = { skin: H(f.skin, '#eebd98'), hair, hairColor: H(f.hairColor, '#3b2a20'), shirt, outfit: has(FANX.WEAR, f.outfit) ? f.outfit : 'tee' };
+  if (hat) { L.underHair = hair; L.hair = hat; L.cap = H(f.hatColor, H(f.cap, shirt)); }
+  if (has(FANX.BROW, f.brow)) L.brow = f.brow;
+  if (f.freckles) L.freckles = true;
+  if (f.lash) L.lash = true;
+  if (f.beard === 'stubble') L.stubble = true;
+  else if (f.beard === 'mustache') L.mustache = true;
+  else if (f.beard === 'bigMustache') L.bigMustache = true;
+  else if (f.beard === 'beard') L.beard = true;
+  else if (f.beard === 'full') { L.beard = true; L.mustache = true; }
+  const gs = has(FANX.GLASS, f.glassStyle) ? f.glassStyle : (f.glasses ? 'round' : '');
+  if (gs === 'shades') L.shades = true;
+  else if (gs) { L.glasses = H(f.glassColor, '#3a2a22'); if (gs !== 'round') L.glassStyle = gs; }
+  if (f.earrings && has(FANX.EAR, f.earStyle)) { L.earrings = H(f.earrings, '#e8c467'); L.earStyle = f.earStyle; }
+  if (has(FANX.NECK, f.neck)) L[f.neck] = has(FANX.NECK_COLOR, f.neck) ? H(f.neckColor, '#d6453d') : true;
+  if (f.headband && !hat) L.headband = H(f.headband, '#d6453d');
+  return L;
+};
+// Kaydı yalnızca izin verilen alanlarla temizler (Firebase'e giden liste)
+FANX.clean = f => {
+  const H = FANX.hex, o = {}, L = FANX.look(f);
+  o.skin = L.skin; o.hair = L.underHair || L.hair; o.hairColor = L.hairColor; o.shirt = L.shirt; o.outfit = L.outfit;
+  if (L.underHair) { o.hat = L.hair; o.hatColor = L.cap; }
+  if (L.brow) o.brow = L.brow; if (L.freckles) o.freckles = true; if (L.lash) o.lash = true;
+  if (FANX.BEARD.includes(f.beard)) o.beard = f.beard;
+  const gs = FANX.GLASS.includes(f.glassStyle) ? f.glassStyle : (f.glasses ? 'round' : '');
+  if (gs) { o.glassStyle = gs; if (gs !== 'shades') { o.glasses = true; o.glassColor = L.glasses; } }
+  if (L.earrings) { o.earrings = L.earrings; o.earStyle = L.earStyle; }
+  if (FANX.NECK.includes(f.neck)) { o.neck = f.neck; if (FANX.NECK_COLOR.includes(f.neck)) o.neckColor = L[f.neck]; }
+  if (L.headband) o.headband = L.headband;
+  return o;
+};
+
+{
+const $ = id => document.getElementById(id);
+const EN = !/^tr/i.test(navigator.language || 'tr');
+const TX = EN ? {
+  tSub: 'Become a customer', tTitle: 'Draw yourself into the shop', tLead: 'The people we pick come to the shop as customers in the game. Design your character, choose your favorite ice cream, then send us your code as an Instagram DM.',
+  name: 'Your name', tNameHint: 'A nickname is fine. Do not write your surname, phone number or address.', dice: 'Random look',
+  go: 'My character is ready', needName: 'Write your name above first', tDone: 'Looking great!', tDoneP: 'Copy the code below and send it as a DM to @dondurmaci_usta on Instagram. If we pick you, you will walk into the shop without waiting for an update.',
+  copy: 'Copy the code', ok: 'Copied! Now paste it into a DM to us on Instagram.', ig: 'Send a DM on Instagram', gl: 'Gender', gk: 'Woman', ge: 'Man', okFail: 'Could not copy automatically. Select the code and copy it.', tNote: 'We may not be able to add everyone, and we do not add inappropriate names.', back: 'Back to editing',
+  tabs: { face: 'Face', hair: 'Hair', hat: 'Hat', glass: 'Glasses', wear: 'Outfit', acc: 'Accessories', ice: 'Ice cream' },
+  h: { skin: 'Skin tone', brow: 'Eyebrows', beard: 'Beard and mustache', extra: 'Details', hair: 'Hairstyle', hc: 'Hair color', hat: 'Headwear', hatC: 'Hat color', glass: 'Frames', glassC: 'Frame color', wear: 'Outfit', wc: 'Outfit color', ear: 'Earrings', earC: 'Earring color', neck: 'Neck', neckC: 'Color', cup: 'Serve it in', sc: 'Scoops (up to 2)', sauce: 'Sauce', shaker: 'Topping', fruit: 'Fruit (waffle only, up to 2)' },
+  none: 'None', normal: 'Normal',
+  brow: { thick: 'Thick', thin: 'Thin', arch: 'Arched' },
+  beard: { stubble: 'Stubble', mustache: 'Mustache', bigMustache: 'Big mustache', beard: 'Beard', full: 'Full beard' },
+  extra: { freckles: 'Freckles', lash: 'Lashes' },
+  hair: { short: 'Short', slick: 'Slicked', quiff: 'Quiff', messy: 'Messy', mohawk: 'Mohawk', curly: 'Curly', afro: 'Afro', long: 'Long', bob: 'Bob', bun: 'Bun', ponytail: 'Ponytail', pigtails: 'Pigtails', braids: 'Braids', bald: 'Bald', baldm: 'Balding' },
+  hat: { cap: 'Cap', beanie: 'Beanie', bucket: 'Bucket hat', fedora: 'Fedora', beret: 'Beret', flatcap: 'Flat cap', fes: 'Fez', band: 'Headband' },
+  glass: { round: 'Round', square: 'Square', cat: 'Cat-eye', half: 'Half-rim', aviator: 'Aviator', star: 'Star', shades: 'Sunglasses' },
+  wear: { tee: 'T-shirt', hoodie: 'Hoodie', jacket: 'Jacket', sweater: 'Sweater', blouse: 'Blouse', dress: 'Dress', polo: 'Polo', sport: 'Track top', cardigan: 'Cardigan', overalls: 'Overalls', coat: 'Coat', suit: 'Suit', vest: 'Vest', apron: 'Apron', tourist: 'Traveler' },
+  ear: { hoop: 'Hoops', drop: 'Drops', pearl: 'Pearls', nazar: 'Evil eye', gem: 'Gems' },
+  neck: { bowtie: 'Bow tie', tie: 'Tie', neckScarf: 'Neckerchief', knitScarf: 'Scarf', chain: 'Chain', nazarNeck: 'Evil eye bead', pearls: 'Pearl necklace', headphones: 'Headphones' },
+  cup: { kulah: 'Cone', kase: 'Cup', waffle: 'Waffle' },
+  fl: { sade: 'Vanilla', kakao: 'Chocolate', cilek: 'Strawberry', fistik: 'Pistachio', limon: 'Lemon', karamel: 'Caramel' },
+  tp: { cikSos: 'Chocolate', cilekSos: 'Strawberry', karamelSos: 'Caramel', fistikP: 'Pistachio', hindistan: 'Coconut', seker: 'Sprinkles' },
+  fr: { muz: 'Banana', cilekM: 'Strawberry', kivi: 'Kiwi', yaban: 'Blueberry' },
+} : {
+  tSub: 'Dükkâna müşteri ol', tTitle: 'Kendini çiz, dükkâna gel', tLead: 'Seçtiklerimiz oyunda müşteri olarak dükkâna gelir. Karakterini tasarla, en sevdiğin dondurmayı seç, sonra kodunu Instagram’dan bize DM olarak gönder.',
+  name: 'Adın', tNameHint: 'Takma ad da olur. Soyadı, telefon, adres gibi bilgiler yazma.', dice: 'Rastgele görünüm',
+  go: 'Karakterim hazır', needName: 'Önce yukarıya adını yaz', tDone: 'Harika görünüyorsun!', tDoneP: 'Aşağıdaki kodu kopyala ve Instagram’da @dondurmaci_usta hesabına DM olarak gönder. Seçilirsen güncelleme beklemeden dükkâna gelirsin.',
+  copy: 'Kodu kopyala', ok: 'Kopyalandı! Şimdi Instagram’da bize DM olarak yapıştır.', ig: 'Instagram’dan DM gönder', gl: 'Cinsiyet', gk: 'Kadın', ge: 'Erkek', okFail: 'Otomatik kopyalanamadı. Kodu seçip kopyala.', tNote: 'Herkesi ekleyemeyebiliriz; uygun olmayan isimleri eklemiyoruz.', back: 'Düzenlemeye dön',
+  tabs: { face: 'Yüz', hair: 'Saç', hat: 'Şapka', glass: 'Gözlük', wear: 'Kıyafet', acc: 'Takı', ice: 'Dondurma' },
+  h: { skin: 'Ten rengi', brow: 'Kaşlar', beard: 'Sakal ve bıyık', extra: 'Ayrıntılar', hair: 'Saç modeli', hc: 'Saç rengi', hat: 'Başlık', hatC: 'Şapka rengi', glass: 'Model', glassC: 'Çerçeve rengi', wear: 'Kıyafet', wc: 'Kıyafet rengi', ear: 'Küpe', earC: 'Küpe rengi', neck: 'Boyun', neckC: 'Renk', cup: 'Kap', sc: 'Toplar (en fazla 2)', sauce: 'Sos', shaker: 'Süs', fruit: 'Meyve (yalnız waffle, en fazla 2)' },
+  none: 'Yok', normal: 'Normal',
+  brow: { thick: 'Kalın', thin: 'İnce', arch: 'Kavisli' },
+  beard: { stubble: 'Kirli sakal', mustache: 'Bıyık', bigMustache: 'Pala bıyık', beard: 'Sakal', full: 'Sakal ve bıyık' },
+  extra: { freckles: 'Çil', lash: 'Kirpik' },
+  hair: { short: 'Kısa', slick: 'Taranmış', quiff: 'Kabarık', messy: 'Dağınık', mohawk: 'Mohikan', curly: 'Kıvırcık', afro: 'Afro', long: 'Uzun', bob: 'Küt', bun: 'Topuz', ponytail: 'At kuyruğu', pigtails: 'İki örgü', braids: 'Örgülü', bald: 'Kel', baldm: 'Açık alın' },
+  hat: { cap: 'Kep', beanie: 'Bere', bucket: 'Balıkçı', fedora: 'Fötr', beret: 'Ressam beresi', flatcap: 'Kasket', fes: 'Fes', band: 'Saç bandı' },
+  glass: { round: 'Yuvarlak', square: 'Kare', cat: 'Kedi göz', half: 'Yarım çerçeve', aviator: 'Damla', star: 'Yıldız', shades: 'Güneş gözlüğü' },
+  wear: { tee: 'Tişört', hoodie: 'Kapüşonlu', jacket: 'Ceket', sweater: 'Kazak', blouse: 'Bluz', dress: 'Elbise', polo: 'Polo', sport: 'Eşofman', cardigan: 'Hırka', overalls: 'Salopet', coat: 'Mont', suit: 'Takım elbise', vest: 'Yelek', apron: 'Önlük', tourist: 'Gezgin' },
+  ear: { hoop: 'Halka', drop: 'Damla', pearl: 'İnci', nazar: 'Nazarlık', gem: 'Taşlı' },
+  neck: { bowtie: 'Papyon', tie: 'Kravat', neckScarf: 'Fular', knitScarf: 'Atkı', chain: 'Zincir', nazarNeck: 'Nazar boncuğu', pearls: 'İnci kolye', headphones: 'Kulaklık' },
+  cup: { kulah: 'Külah', kase: 'Kase', waffle: 'Waffle' },
+  fl: { sade: 'Sade', kakao: 'Çikolata', cilek: 'Çilek', fistik: 'Fıstık', limon: 'Limon', karamel: 'Karamel' },
+  tp: { cikSos: 'Çikolata', cilekSos: 'Çilek', karamelSos: 'Karamel', fistikP: 'Fıstık', hindistan: 'H. cevizi', seker: 'Renkli şeker' },
+  fr: { muz: 'Muz', cilekM: 'Çilek', kivi: 'Kivi', yaban: 'Yaban mersini' },
+};
+if (EN) document.documentElement.lang = 'en';
+for (const k of ['tSub', 'tTitle', 'tLead', 'tNameHint', 'tDone', 'tDoneP', 'tNote']) $(k).textContent = TX[k];
+$('name').placeholder = TX.name; $('name').setAttribute('aria-label', TX.name); $('dice').setAttribute('aria-label', TX.dice); $('dice').title = TX.dice;
+$('copy').textContent = TX.copy; $('igT').textContent = TX.ig; $('gl').textContent = TX.gl; $('gk').textContent = TX.gk; $('ge').textContent = TX.ge; $('back').textContent = TX.back; $('ico').src = 'data:image/jpeg;base64,' + ICON_B64;
+
+const SKIN = ['#fbe2cf', '#f6d7bf', '#f0c6a4', '#e3b08a', '#d29a72', '#b67d55', '#8f5c3c', '#6a412a'];
+const HAIRC = ['#1f1612', '#3b2418', '#6b4128', '#a0612f', '#c98a3c', '#e3c27a', '#efe2bf', '#b13a26', '#9a9a9a', '#e9e4da', '#e86aa0', '#4a7fd6', '#7a52b8', '#3fa7a0'];
+const WEARC = ['#d6453d', '#f08a3c', '#f2b544', '#8cc463', '#3f8f4a', '#3fa7a0', '#7cc4ef', '#2f6fd6', '#5b4fa8', '#e86aa0', '#3a2a22', '#6b6b6b', '#f4efe4', '#ffffff'];
+const GLASSC = ['#3a2a22', '#1f2230', '#c9a24a', '#b8b8c0', '#d6453d', '#2f6fd6', '#e86aa0', '#f4efe4'];
+const EARC = ['#e8c467', '#c9cdd4', '#d6453d', '#2f6fd6', '#3fa7a0', '#e86aa0'];
+const S = { name: '', g: 'k', skin: '#f0c6a4', brow: '', beard: '', freckles: false, lash: false, hair: 'long', hc: '#3b2418', hat: '', hatC: '#d6453d',
+  glass: '', glassC: '#3a2a22', wear: 'hoodie', wc: '#3fa7a0', ear: '', earC: '#e8c467', neck: '', neckC: '#f2b544',
+  c: 'kulah', s: ['kakao'], sauce: 'cikSos', shaker: '', f: [] };
+// Formdaki seçim -> hayran kaydı (Firebase'e gidecek biçim)
+const rec = (o = {}) => { const x = { ...S, ...o };
+  const r = { skin: x.skin, hair: x.hair, hairColor: x.hc, shirt: x.wc, outfit: x.wear, brow: x.brow, beard: x.beard, freckles: x.freckles, lash: x.lash };
+  if (x.hat === 'band') r.headband = x.hatC; else if (x.hat) { r.hat = x.hat; r.hatColor = x.hatC; }
+  if (x.glass) { r.glassStyle = x.glass; r.glassColor = x.glassC; }
+  if (x.ear) { r.earStyle = x.ear; r.earrings = x.earC; }
+  if (x.neck) { r.neck = x.neck; r.neckColor = x.neckC; }
+  return r; };
+window.__fanPreview = () => personSVG(FANX.look(rec()), 'happy'); // test kancası: önizlemenin ham çizimi
+const fig = (o, vb) => personSVG(FANX.look(rec(o)), 'happy', vb);
+const fav = () => ({ c: S.c, s: S.s.slice(0, 2), t: [S.sauce, S.shaker].filter(Boolean), f: S.c === 'waffle' ? S.f.slice(0, 2) : [] });
+const ice = o => iceCreamSVG({ c: 'kase', s: ['sade'], t: [], f: [], ...o });
+
+const VB = { face: '56 66 88 72', beard: '50 72 100 100', hair: '26 0 148 150', glass: '54 78 92 50', wear: '22 132 156 104', ear: '34 98 48 48', neck: '44 140 112 96' };
+// Her grup: [başlık anahtarı, tür, durum anahtarı, seçenekler, önizleme]
+const opts = (keys, lab, withNone, noneLabel) => [...(withNone ? [['', noneLabel || TX.none]] : []), ...keys.map(k => [k, lab[k]])];
+const TABS = [
+  ['face', [
+    ['skin', 'sw', 'skin', SKIN],
+    ['brow', 'grid', 'brow', opts(FANX.BROW, TX.brow, true, TX.normal), v => fig({ brow: v, glass: '', hat: '' }, VB.face)],
+    ['beard', 'grid', 'beard', opts(FANX.BEARD, TX.beard, true), v => fig({ beard: v, glass: '' }, VB.beard)],
+    ['extra', 'toggle', null, [['freckles', TX.extra.freckles], ['lash', TX.extra.lash]], k => fig({ [k]: true, glass: '' }, VB.face)],
+  ]],
+  ['hair', [
+    ['hair', 'grid', 'hair', opts(FANX.HAIR, TX.hair), v => fig({ hair: v, hat: '', glass: '' }, VB.hair)],
+    ['hc', 'sw', 'hc', HAIRC],
+  ]],
+  ['hat', [
+    ['hat', 'grid', 'hat', opts([...FANX.HAT, 'band'], TX.hat, true), v => fig({ hat: v, glass: '' }, VB.hair)],
+    ['hatC', 'sw', 'hatC', WEARC, () => !S.hat],
+  ]],
+  ['glass', [
+    ['glass', 'grid', 'glass', opts(FANX.GLASS, TX.glass, true), v => fig({ glass: v }, VB.glass)],
+    ['glassC', 'sw', 'glassC', GLASSC, () => !S.glass || S.glass === 'shades'],
+  ]],
+  ['wear', [
+    ['wear', 'grid', 'wear', opts(FANX.WEAR, TX.wear), v => fig({ wear: v, neck: '' }, VB.wear)],
+    ['wc', 'sw', 'wc', WEARC],
+  ]],
+  ['acc', [
+    ['ear', 'grid', 'ear', opts(FANX.EAR, TX.ear, true), v => fig({ ear: v, hat: '' }, VB.ear)],
+    ['earC', 'sw', 'earC', EARC, () => !S.ear || S.ear === 'pearl' || S.ear === 'nazar'],
+    ['neck', 'grid', 'neck', opts(FANX.NECK, TX.neck, true), v => fig({ neck: v }, VB.neck)],
+    ['neckC', 'sw', 'neckC', WEARC, () => !FANX.NECK_COLOR.includes(S.neck)],
+  ]],
+  ['ice', [
+    ['cup', 'grid', 'c', opts(Object.keys(TX.cup), TX.cup), v => iceCreamSVG({ c: v, s: S.s, t: [], f: [] })],
+    ['sc', 'multi', 's', opts(Object.keys(TX.fl), TX.fl), v => ice({ s: [v] })],
+    ['sauce', 'grid', 'sauce', opts(['cikSos', 'cilekSos', 'karamelSos'], TX.tp, true), v => ice({ t: v ? [v] : [] })],
+    ['shaker', 'grid', 'shaker', opts(['fistikP', 'hindistan', 'seker'], TX.tp, true), v => ice({ t: v ? [v] : [] })],
+    ['fruit', 'multi', 'f', opts(Object.keys(TX.fr), TX.fr), v => iceCreamSVG({ c: 'waffle', s: ['sade'], t: [], f: [v] }), () => S.c !== 'waffle'],
+  ]],
+];
+let cur = 'face';
+$('tabs').innerHTML = TABS.map(([id]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="pane-${id}" data-t="${id}">${TX.tabs[id]}</button>`).join('');
+$('panes').innerHTML = TABS.map(([id, groups]) => `<div class="pane" role="tabpanel" id="pane-${id}" aria-labelledby="tab-${id}">${groups.map(([hk, type, key, list], gi) =>
+  `<div data-g="${id}-${gi}"><h2>${TX.h[hk]}</h2>${type === 'sw'
+    ? `<div class="sw">${list.map(c => `<button type="button" aria-label="${c}" data-k="${key}" data-v="${c}" style="background:${c}"></button>`).join('')}</div>`
+    : `<div class="grid">${list.map(([v, lab]) => `<button type="button" data-type="${type}" data-k="${key || v}" data-v="${v}"><span class="pv"></span>${lab}</button>`).join('')}</div>`}</div>`).join('')}</div>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; cur = b.dataset.t; pvDone[cur] = ''; draw(); b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); });
+$('panes').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (!b) return; const k = b.dataset.k, v = b.dataset.v, t = b.dataset.type;
+  if (t === 'toggle') S[k] = !S[k];
+  else if (t === 'multi') { const a = S[k].filter(x => x !== v); if (a.length === S[k].length) { a.push(v); while (a.length > 2) a.shift(); } S[k] = (k === 's' && !a.length) ? [v] : a; }
+  else S[k] = v;
+  draw();
+});
+// Cinsiyet: yalnızca o cinsiyete özgü seçenekleri gizler, geri kalan her şey ortak
+const ONLY = { k: { hair: ['bald', 'baldm'], wear: [] }, e: { hair: ['pigtails', 'bob', 'braids'], wear: ['dress', 'blouse'] } };
+const hide = (k, v) => !!(ONLY[S.g][k === 'hair' ? 'hair' : k === 'wear' ? 'wear' : ''] || []).includes(v);
+function setG(g) { if (S.g === g) return; S.g = g;
+  // Cinsiyet değişince öbür cinsiyetin tipik saçı yerine uygun bir başlangıç (sonra her şey seçilebilir)
+  const FEM = ['long', 'bob', 'bun', 'ponytail', 'pigtails', 'braids'], MAS = ['short', 'slick', 'quiff', 'messy', 'mohawk', 'bald', 'baldm'];
+  if (hide('hair', S.hair) || (g === 'e' ? FEM : MAS).includes(S.hair)) S.hair = g === 'e' ? 'short' : 'long';
+  if (g === 'e' && !S.beard) S.beard = 'stubble';
+  if (hide('wear', S.wear)) S.wear = 'hoodie';
+  if (g === 'k') S.beard = ''; else S.lash = false;
+  pvDone[cur] = ''; draw(); }
+document.querySelectorAll('#gsel button').forEach(b => b.addEventListener('click', () => setG(b.dataset.g)));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const maybe = (p, a, d = '') => Math.random() < p ? pick(a) : d;
+$('dice').addEventListener('click', () => {
+  Object.assign(S, { skin: pick(SKIN), hair: pick(FANX.HAIR.filter(h => h !== 'baldm' && !hide('hair', h))), hc: pick(HAIRC.slice(0, 10)), brow: maybe(.4, FANX.BROW), beard: S.g === 'e' ? maybe(.4, FANX.BEARD) : '',
+    freckles: Math.random() < .2, lash: S.g === 'k' && Math.random() < .4, hat: maybe(.3, [...FANX.HAT, 'band']), hatC: pick(WEARC), glass: maybe(.35, FANX.GLASS), glassC: pick(GLASSC),
+    wear: pick(FANX.WEAR.filter(w => !hide('wear', w))), wc: pick(WEARC), ear: maybe(.25, FANX.EAR), earC: pick(EARC), neck: maybe(.3, FANX.NECK), neckC: pick(WEARC) });
+  pvDone[cur] = ''; draw();
+});
+
+const pvDone = {};
+function previews() {
+  // Seçenek önizlemeleri: kişinin o anki görünüşü, yalnızca o seçenek değişmiş hâliyle
+  const key = cur + JSON.stringify(S); if (pvDone[cur] === key) return; pvDone[cur] = key;
+  const [, groups] = TABS.find(t => t[0] === cur);
+  groups.forEach(([hk, type, k, list, pv], gi) => { if (type === 'sw') return;
+    const box = document.querySelector(`[data-g="${cur}-${gi}"] .grid`);
+    box.querySelectorAll('button').forEach(b => { b.querySelector('.pv').innerHTML = pv(b.dataset.v); }); });
+}
+const clean = n => String(n || '').replace(/[<>&"'`\\{}\[\]$]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+function draw() {
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === cur ? 'true' : 'false'));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + cur));
+  previews();
+  $('me').innerHTML = personSVG(FANX.look(rec()), 'happy');
+  $('peek').innerHTML = personSVG(FANX.look(rec()), 'happy', '22 0 156 156');
+  const F = fav(); $('bub').innerHTML = iceCreamSVG(F);
+  document.querySelectorAll('#panes button[data-k]').forEach(b => { const k = b.dataset.k, v = b.dataset.v, t = b.dataset.type;
+    const on = t === 'toggle' ? !!S[k] : t === 'multi' ? S[k].includes(v) : S[k] === v; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  TABS.forEach(([id, groups]) => groups.forEach((g, gi) => { const off = g[4] && g[1] === 'sw' ? g[4]() : (g[5] ? g[5]() : false);
+    const el = document.querySelector(`[data-g="${id}-${gi}"]`); el.classList.toggle('off', !!off); el.setAttribute('aria-disabled', off ? 'true' : 'false'); }));
+  document.querySelectorAll('#gsel button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === S.g ? 'true' : 'false'));
+  document.querySelectorAll('#panes button[data-k]').forEach(b => { b.hidden = hide(b.dataset.k, b.dataset.v) || (S.g === 'e' && b.dataset.v === 'lash'); });
+  const bg = document.querySelector('[data-g="face-2"]'); if (bg) bg.hidden = S.g === 'k';
+  const n = clean($('name').value); $('go').textContent = n ? TX.go : TX.needName;
+  try { window.claude?.hot?.snapshot(() => ({ S: { ...S, name: $('name').value }, cur })); } catch (e) {}
+}
+$('name').addEventListener('input', draw);
+// Telefonda büyük önizleme ekrandan çıkınca köşede küçük önizleme görünür
+try { new IntersectionObserver(es => es.forEach(x => $('peek').classList.toggle('on', !x.isIntersecting)), { threshold: .15 }).observe(document.querySelector('.scene')); } catch (e) {}
+
+// Kod: "DU2-" + kaydın base64url hâli. Hediye Paneli'ndeki Hayranlar sekmesi çözer.
+function makeCode() {
+  const r = FANX.clean(rec()); const o = { v: 2, n: clean($('name').value), g: S.g, ...r, fav: fav(), l: EN ? 'en' : 'tr' };
+  return 'DU2-' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+$('go').addEventListener('click', () => {
+  if (!clean($('name').value)) { $('name').focus(); $('name').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  $('mini').innerHTML = personSVG(FANX.look(rec()), 'laugh', '20 0 160 180');
+  $('code').textContent = makeCode(); $('ok').textContent = ''; $('done').classList.add('on'); $('copy').focus();
+});
+$('copy').addEventListener('click', async () => {
+  const c = $('code').textContent;
+  try { await navigator.clipboard.writeText(c); $('ok').textContent = TX.ok; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('ok').textContent = TX.okFail; }
+});
+const close = () => { $('done').classList.remove('on'); $('go').focus(); };
+$('back').addEventListener('click', close);
+$('done').addEventListener('click', e => { if (e.target === $('done')) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('done').classList.contains('on')) close(); });
+
+const boot = d => { if (d && d.S && d.S.skin) { Object.assign(S, d.S); $('name').value = d.S.name || ''; if (d.cur) cur = d.cur; } draw(); };
+const H = window.claude?.hot; if (H && H.ready) H.ready(boot); else boot(H?.data ?? {});
+}
+
+</script>
+</body>
+</html>
